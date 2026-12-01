@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Automatic Plant Watering System | R&D Project — VKU Class 26GCE</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Load Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        eco: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        tech: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(5, 150, 105, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .bg-dark-grid {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 bg-slate-50 antialiased selection:bg-eco-600 selection:text-white">
+
+    <!-- ==================== 1. STICKY NAVIGATION BAR ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Project Logo -->
+                <a href="#overview" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-eco-600 to-slate-900 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-seedling text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-extrabold text-lg tracking-tight text-slate-900">VKU Smart</span>
+                            <span class="font-bold text-lg text-eco-600">Irrigation</span>
+                        </div>
+                        <p class="text-[11px] font-medium text-slate-500 hidden sm:block">IoT Product R&D • Class 26GCE</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <a href="#overview" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-eco-700 hover:bg-eco-50 transition-colors">Overview</a>
+                    <a href="#problem-comparison" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-eco-700 hover:bg-eco-50 transition-colors">Problem & Comparison</a>
+                    <a href="#architecture" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-eco-700 hover:bg-eco-50 transition-colors">5-Block Architecture</a>
+                    <a href="#simulator" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-eco-700 bg-eco-50 hover:bg-eco-100 border border-eco-200 transition-colors flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-eco-600 animate-ping"></span>
+                        <span>Live IoT Simulator</span>
+                    </a>
+                    <a href="#safety-testing" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-eco-700 hover:bg-eco-50 transition-colors">Safety & Testing</a>
+                    <a href="#commercialization" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-eco-700 hover:bg-eco-50 transition-colors">Commercialization & Roadmap</a>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Navigation Menu" class="lg:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Responsive Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#overview" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-eco-50 hover:text-eco-700">Overview</a>
+            <a href="#problem-comparison" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-eco-50 hover:text-eco-700">Problem & Comparison</a>
+            <a href="#architecture" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-eco-50 hover:text-eco-700">5-Block Architecture</a>
+            <a href="#simulator" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-eco-700 bg-eco-50">Live IoT Simulator</a>
+            <a href="#safety-testing" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-eco-50 hover:text-eco-700">Safety & Testing</a>
+            <a href="#commercialization" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-eco-50 hover:text-eco-700">Commercialization & Roadmap</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION (OVERVIEW) ==================== -->
+    <section id="overview" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-hidden bg-gradient-to-b from-eco-50/80 via-white to-slate-50 bg-grid-pattern">
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-eco-200/40 blur-3xl"></div>
+            <div class="absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-tech-100/60 blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-4xl mx-auto">
+                <!-- Academic Badge -->
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white border border-eco-200 shadow-sm text-xs sm:text-sm font-semibold text-slate-800 mb-6">
+                    <span class="px-2.5 py-0.5 rounded-full bg-eco-600 text-white text-[11px] font-bold tracking-wider">VKU • K26</span>
+                    <span>VKU • Faculty of Computer Engineering &amp; Electronics • Class 26GCE</span>
+                </div>
+
+                <!-- Main Title -->
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-tight mb-4">
+                    IoT Automatic Plant
+                    <span class="bg-gradient-to-r from-eco-600 via-emerald-500 to-tech-600 bg-clip-text text-transparent">Watering System</span>
+                </h1>
+
+                <p class="text-xs sm:text-sm font-mono uppercase tracking-widest text-slate-500 mb-6">
+                    Research &amp; Development of a Commercial Product • Da Nang, November 30, 2026
+                </p>
+
+                <!-- Core Philosophy Subtitle -->
+                <div class="bg-slate-900 text-white rounded-2xl px-6 py-3.5 inline-block shadow-lg shadow-slate-900/10 mb-6 border border-slate-800">
+                    <p class="text-sm sm:text-lg font-bold tracking-tight text-eco-400">
+                        “Reliable Local Edge Control — Convenient Remote Monitoring — Multi-Layered Active Safety”
+                    </p>
+                </div>
+
+                <p class="text-slate-600 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed mb-8">
+                    A conceptual commercial product R&amp;D proposal tailored for urban balconies, rooftops, households, and small offices. Integrating capacitive soil moisture sensing, Wi-Fi-enabled embedded control, and failsafe dual-threshold watering logic.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+                    <a href="#simulator" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-eco-600 hover:bg-eco-700 text-white font-bold shadow-lg shadow-eco-600/25 flex items-center justify-center gap-2.5 transition-all hover:-translate-y-0.5">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>Try Live Simulator</span>
+                    </a>
+                    <a href="#architecture" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-900 font-bold border border-slate-200 shadow-sm flex items-center justify-center gap-2.5 transition-all hover:-translate-y-0.5">
+                        <i class="fa-solid fa-microchip text-eco-600"></i>
+                        <span>Explore Architecture</span>
+                    </a>
+                </div>
+
+                <!-- Bespoke Commercial IoT Product Showcase Illustration (Hero Visual) -->
+                <div class="max-w-5xl mx-auto mb-8">
+                    <div class="relative rounded-3xl bg-white/95 backdrop-blur border border-slate-200/90 shadow-xl shadow-slate-900/5 overflow-hidden p-4 sm:p-7">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-eco-500 animate-pulse"></span>
+                                <span class="font-mono text-xs font-bold uppercase tracking-wider text-slate-700">Proposed Commercial Kit Concept • Balcony Smart Irrigation System</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-[11px] font-mono">
+                                <span class="px-2.5 py-0.5 rounded-full bg-eco-50 text-eco-700 border border-eco-200 font-semibold">IP-Rated Enclosure</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-tech-50 text-tech-700 border border-tech-200 font-semibold">DC 12V Isolated</span>
+                            </div>
+                        </div>
+
+                        <!-- Crisp Inline SVG Product & System Illustration -->
+                        <div class="w-full overflow-hidden rounded-2xl bg-gradient-to-br from-slate-50 via-eco-50/40 to-tech-50/50 border border-slate-200/70">
+                            <svg viewBox="0 0 960 400" class="w-full h-auto block" role="img" aria-label="Commercial IoT Automatic Plant Watering System Product Illustration">
+                                <defs>
+                                    <linearGradient id="skyBg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#f8fafc"/>
+                                        <stop offset="55%" stop-color="#ecfdf5"/>
+                                        <stop offset="100%" stop-color="#eff6ff"/>
+                                    </linearGradient>
+                                    <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.72"/>
+                                        <stop offset="100%" stop-color="#0284c7" stop-opacity="0.9"/>
+                                    </linearGradient>
+                                    <linearGradient id="boxGrad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#1e293b"/>
+                                        <stop offset="100%" stop-color="#0f172a"/>
+                                    </linearGradient>
+                                    <linearGradient id="potGrad" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#d97706"/>
+                                        <stop offset="50%" stop-color="#b45309"/>
+                                        <stop offset="100%" stop-color="#92400e"/>
+                                    </linearGradient>
+                                    <linearGradient id="leafGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#34d399"/>
+                                        <stop offset="100%" stop-color="#059669"/>
+                                    </linearGradient>
+                                    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+                                        <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.1"/>
+                                    </filter>
+                                </defs>
+
+                                <!-- Background & Balcony Floor -->
+                                <rect width="960" height="400" fill="url(#skyBg)"/>
+                                <!-- Balcony Railing Lines -->
+                                <line x1="20" y1="90" x2="940" y2="90" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+                                <line x1="20" y1="335" x2="940" y2="335" stroke="#94a3b8" stroke-width="3"/>
+                                <rect x="20" y="335" width="920" height="45" rx="8" fill="#e2e8f0" opacity="0.6"/>
+
+                                <!-- ==================== 1. DC 12V ISOLATED ADAPTER ==================== -->
+                                <g transform="translate(36, 75)" filter="url(#cardShadow)">
+                                    <rect x="0" y="0" width="84" height="58" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                                    <rect x="10" y="10" width="64" height="22" rx="5" fill="#fef3c7"/>
+                                    <text x="42" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#b45309">AC → DC 12V</text>
+                                    <text x="42" y="46" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" fill="#475569">Isolated Power</text>
+                                </g>
+                                <!-- Power Cable to ESP32 Box -->
+                                <path d="M120,104 L165,104" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+
+                                <!-- ==================== 2. IP-RATED ESP32 CONTROL BOX ==================== -->
+                                <g transform="translate(165, 44)" filter="url(#cardShadow)">
+                                    <!-- Outer Splash-Proof Shell -->
+                                    <rect x="0" y="0" width="185" height="142" rx="18" fill="url(#boxGrad)" stroke="#334155" stroke-width="2.5"/>
+                                    <rect x="10" y="10" width="165" height="122" rx="12" fill="none" stroke="#475569" stroke-width="1" stroke-dasharray="4 3"/>
+
+                                    <!-- Header Tag -->
+                                    <rect x="20" y="18" width="96" height="20" rx="6" fill="#059669"/>
+                                    <text x="68" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#ffffff">ESP32-CORE IP65</text>
+
+                                    <!-- Physical E-Stop Button -->
+                                    <g transform="translate(132, 22)">
+                                        <circle cx="18" cy="18" r="18" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+                                        <circle cx="18" cy="18" r="13" fill="#e11d48" stroke="#881337" stroke-width="1.5"/>
+                                        <text x="18" y="21" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="800" fill="#ffffff">STOP</text>
+                                    </g>
+
+                                    <!-- LED Status Indicators -->
+                                    <g transform="translate(22, 54)">
+                                        <circle cx="8" cy="8" r="5" fill="#10b981"/>
+                                        <text x="20" y="11" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#cbd5e1">PWR: OK</text>
+
+                                        <circle cx="8" cy="27" r="5" fill="#38bdf8"/>
+                                        <text x="20" y="30" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#cbd5e1">WI-FI: SYNC</text>
+
+                                        <circle cx="8" cy="46" r="5" fill="#34d399"/>
+                                        <text x="20" y="49" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#cbd5e1">PUMP: AUTO</text>
+                                    </g>
+
+                                    <!-- Bottom Quick-Release Connectors -->
+                                    <rect x="28" y="134" width="22" height="12" rx="3" fill="#3b82f6"/>
+                                    <rect x="82" y="134" width="22" height="12" rx="3" fill="#10b981"/>
+                                    <rect x="134" y="134" width="22" height="12" rx="3" fill="#f59e0b"/>
+                                    <text x="92" y="124" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="600" fill="#94a3b8">Keyed Waterproof Plugs</text>
+                                </g>
+
+                                <!-- ==================== 3. TRANSPARENT WATER RESERVOIR & SUBMERSIBLE PUMP ==================== -->
+                                <g transform="translate(155, 212)" filter="url(#cardShadow)">
+                                    <!-- Tank Body -->
+                                    <rect x="0" y="0" width="145" height="123" rx="14" fill="#ffffff" fill-opacity="0.88" stroke="#38bdf8" stroke-width="2.5"/>
+                                    <!-- Water Fill -->
+                                    <rect x="4" y="34" width="137" height="85" rx="10" fill="url(#waterGrad)"/>
+                                    <!-- Water Surface Wave -->
+                                    <path d="M4,34 Q38,28 72,34 T141,34" fill="none" stroke="#e0f2fe" stroke-width="2"/>
+
+                                    <!-- Float Level Sensor -->
+                                    <line x1="30" y1="4" x2="30" y2="75" stroke="#475569" stroke-width="3"/>
+                                    <rect x="21" y="30" width="18" height="14" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
+                                    <text x="45" y="22" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#0369a1">Float Sensor</text>
+
+                                    <!-- Submersible Mini DC Pump -->
+                                    <rect x="74" y="74" width="52" height="36" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+                                    <text x="100" y="95" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#38bdf8">DC PUMP</text>
+
+                                    <text x="72" y="138" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="#0f172a">Water Reservoir Tank</text>
+                                </g>
+
+                                <!-- Pump Control Wire from ESP32 Box to Tank -->
+                                <path d="M258,190 L258,286" stroke="#3b82f6" stroke-width="2.5" stroke-dasharray="4 3" fill="none"/>
+
+                                <!-- ==================== 4. FLEXIBLE DRIP TUBING & T-SPLITTER ==================== -->
+                                <!-- Main Water Line from Submersible Pump -->
+                                <path d="M281,295 L340,295 L340,188 L595,188" fill="none" stroke="#0284c7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- T-Splitter Node -->
+                                <circle cx="465" cy="188" r="7" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                                <text x="465" y="174" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#0369a1">T-Splitter &amp; Drip Line</text>
+
+                                <!-- Dropper 1 to Pot 1 -->
+                                <path d="M465,188 L465,226" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+                                <!-- Animated Water Drops Pot 1 -->
+                                <circle cx="465" cy="238" r="3.5" fill="#0ea5e9">
+                                    <animate attributeName="cy" values="232;252;232" dur="1.8s" repeatCount="indefinite"/>
+                                    <animate attributeName="opacity" values="1;0.2;1" dur="1.8s" repeatCount="indefinite"/>
+                                </circle>
+
+                                <!-- Dropper 2 to Pot 2 -->
+                                <path d="M595,188 L595,226" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+                                <!-- Animated Water Drops Pot 2 -->
+                                <circle cx="595" cy="238" r="3.5" fill="#0ea5e9">
+                                    <animate attributeName="cy" values="232;252;232" dur="1.8s" begin="0.9s" repeatCount="indefinite"/>
+                                    <animate attributeName="opacity" values="1;0.2;1" dur="1.8s" begin="0.9s" repeatCount="indefinite"/>
+                                </circle>
+
+                                <!-- ==================== 5. POTTED BALCONY PLANTS & CAPACITIVE PROBE ==================== -->
+                                <!-- POT 1 (Left Plant with SEN0193 Capacitive Sensor) -->
+                                <g transform="translate(405, 250)">
+                                    <!-- Foliage -->
+                                    <path d="M55,10 C30,-25 10,-5 35,15 Z" fill="url(#leafGrad)"/>
+                                    <path d="M55,10 C80,-25 100,-5 75,15 Z" fill="url(#leafGrad)"/>
+                                    <path d="M55,10 C42,-38 68,-38 55,10 Z" fill="#10b981"/>
+                                    <!-- Soil Mound -->
+                                    <ellipse cx="55" cy="14" rx="44" ry="8" fill="#451a03"/>
+                                    <!-- Terracotta Pot -->
+                                    <polygon points="10,14 100,14 88,85 22,85" fill="url(#potGrad)"/>
+                                    <rect x="6" y="10" width="98" height="10" rx="4" fill="#d97706"/>
+
+                                    <!-- Capacitive Soil Moisture Sensor (SEN0193 Style) -->
+                                    <g transform="translate(68, -14)">
+                                        <rect x="0" y="0" width="16" height="44" rx="3" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+                                        <line x1="8" y1="6" x2="8" y2="38" stroke="#fbbf24" stroke-width="2"/>
+                                    </g>
+                                    <text x="55" y="102" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="#0f172a">Pot 1 + SEN0193 Probe</text>
+                                </g>
+
+                                <!-- Sensor Telemetry Wire from Pot 1 Probe back to ESP32 Box -->
+                                <path d="M481,236 L481,156 L204,156 L204,186" fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="5 3"/>
+
+                                <!-- POT 2 (Right Plant) -->
+                                <g transform="translate(545, 250)">
+                                    <!-- Foliage -->
+                                    <path d="M50,10 C25,-22 8,-2 32,15 Z" fill="url(#leafGrad)"/>
+                                    <path d="M50,10 C75,-22 92,-2 68,15 Z" fill="url(#leafGrad)"/>
+                                    <path d="M50,10 C38,-35 62,-35 50,10 Z" fill="#059669"/>
+                                    <!-- Soil Mound -->
+                                    <ellipse cx="50" cy="14" rx="40" ry="7" fill="#451a03"/>
+                                    <!-- Ceramic Pot -->
+                                    <polygon points="10,14 90,14 80,85 20,85" fill="#0f766e"/>
+                                    <rect x="7" y="10" width="86" height="10" rx="4" fill="#14b8a6"/>
+                                    <text x="50" y="102" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="#0f172a">Pot 2 • Drip Emitter</text>
+                                </g>
+
+                                <!-- Wireless Wi-Fi Arcs from ESP32 toward Mobile App -->
+                                <g transform="translate(650, 88)" stroke="#3b82f6" fill="none" stroke-linecap="round">
+                                    <path d="M0,25 Q25,0 50,25" stroke-width="2.5" opacity="0.9"/>
+                                    <path d="M8,33 Q25,16 42,33" stroke-width="2.5" opacity="0.65"/>
+                                    <circle cx="25" cy="40" r="3" fill="#3b82f6"/>
+                                    <text x="25" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#1d4ed8">Wi-Fi Hybrid Sync</text>
+                                </g>
+
+                                <!-- ==================== 6. FLOATING SMARTPHONE APP DASHBOARD UI ==================== -->
+                                <g transform="translate(725, 34)" filter="url(#cardShadow)">
+                                    <!-- Phone Frame -->
+                                    <rect x="0" y="0" width="198" height="295" rx="26" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+                                    <rect x="9" y="10" width="180" height="275" rx="20" fill="#ffffff"/>
+                                    <!-- Top Notch -->
+                                    <rect x="69" y="14" width="60" height="8" rx="4" fill="#0f172a"/>
+
+                                    <!-- App Header -->
+                                    <text x="22" y="42" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#0f172a">VKU Smart Garden</text>
+                                    <rect x="132" y="31" width="46" height="15" rx="7" fill="#dcfce7"/>
+                                    <text x="155" y="41.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#15803d">ONLINE</text>
+
+                                    <!-- Circular Moisture Gauge -->
+                                    <circle cx="99" cy="102" r="40" fill="none" stroke="#e2e8f0" stroke-width="8"/>
+                                    <circle cx="99" cy="102" r="40" fill="none" stroke="#10b981" stroke-width="8" stroke-dasharray="145 251" stroke-linecap="round" transform="rotate(-90 99 102)"/>
+                                    <text x="99" y="100" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="800" fill="#0f172a">54%</text>
+                                    <text x="99" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#059669">OPTIMAL</text>
+
+                                    <!-- Hysteresis Range Pill -->
+                                    <rect x="20" y="154" width="158" height="34" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+                                    <text x="99" y="169" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#475569">Hysteresis Band</text>
+                                    <text x="99" y="181" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="#0284c7">Tmin 35% — Tmax 65%</text>
+
+                                    <!-- Offline-First Safe Badge -->
+                                    <rect x="20" y="196" width="158" height="28" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+                                    <text x="99" y="213" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" fill="#065f46">✓ Offline-First Edge Safe</text>
+
+                                    <!-- App Action Buttons -->
+                                    <rect x="20" y="234" width="75" height="32" rx="9" fill="#2563eb"/>
+                                    <text x="57.5" y="253" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">Water Now</text>
+
+                                    <rect x="103" y="234" width="75" height="32" rx="9" fill="#e11d48"/>
+                                    <text x="140.5" y="253" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">E-Stop</text>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Key Hardware Callout Strip Below Illustration -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 text-left">
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <span class="text-[10px] font-mono font-bold uppercase text-eco-700 block">01 • Probe</span>
+                                <span class="text-xs font-bold text-slate-900">SEN0193 Capacitive Sensor</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <span class="text-[10px] font-mono font-bold uppercase text-tech-700 block">02 • Controller</span>
+                                <span class="text-xs font-bold text-slate-900">IP65 ESP32 + E-Stop</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <span class="text-[10px] font-mono font-bold uppercase text-amber-700 block">03 • Hydraulics</span>
+                                <span class="text-xs font-bold text-slate-900">Float Tank + Drip Emitters</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <span class="text-[10px] font-mono font-bold uppercase text-purple-700 block">04 • Companion UI</span>
+                                <span class="text-xs font-bold text-slate-900">Real-Time App &amp; NVS Sync</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academic Integrity Note -->
+                <div class="inline-flex items-start sm:items-center gap-2.5 text-left text-xs text-slate-600 bg-amber-50/90 border border-amber-200/90 rounded-xl px-4 py-2.5 mb-12 max-w-3xl">
+                    <i class="fa-solid fa-scale-balanced text-amber-600 mt-0.5 sm:mt-0 shrink-0"></i>
+                    <span><strong>Academic Integrity Scope:</strong> Developed for the first-year <em>Introduction to Major &amp; Soft Skills</em> course. All technical parameters and commercial projections represent conceptual design targets and verification plans (no physical hardware prototype built yet).</span>
+                </div>
+
+                <!-- 4 Key Highlights Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:border-eco-400 transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-10 h-10 rounded-xl bg-eco-50 text-eco-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-wifi"></i>
+                            </span>
+                            <span class="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full bg-eco-50 text-eco-700">Architecture</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base">Hybrid Offline-First</h3>
+                        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Executes core irrigation locally on MCU with NVS storage; syncs seamlessly to Cloud when Wi-Fi is online.</p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:border-eco-400 transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-10 h-10 rounded-xl bg-tech-50 text-tech-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-wave-square"></i>
+                            </span>
+                            <span class="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full bg-tech-50 text-tech-700">Control Logic</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base">Hysteresis Dual-Threshold</h3>
+                        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Starts watering below T<sub>min</sub> and stops at T<sub>max</sub>, preventing rapid relay chattering and pump wear.</p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:border-eco-400 transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </span>
+                            <span class="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700">Fail-Safe</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base">5 Safety Layers</h3>
+                        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">ADC filtering, sensor fault lockout, max runtime cutoff, soak cooldown, and hardware E-Stop.</p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:border-eco-400 transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-vial-circle-check"></i>
+                            </span>
+                            <span class="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">Validation Plan</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base">8 Verification Scenarios</h3>
+                        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Structured test matrix (TC-01 to TC-08) covering ADC stability, network drops, and power recovery.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. PROBLEM ANALYSIS & MARKET CONTEXT ==================== -->
+    <section id="problem-comparison" class="py-16 sm:py-24 bg-white border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="text-xs font-mono font-bold uppercase tracking-widest text-eco-600">Chapter 1 &amp; 2 • Practical Context</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2">Problem Analysis &amp; Market Comparison</h2>
+                <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                    Urban plant care on apartment balconies, rooftops, and small offices suffers from four recurring pain points that conventional timers or exposed DIY kits fail to resolve safely.
+                </p>
+            </div>
+
+            <!-- 4 Core Urban Plant-Care Pain Points -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+                <div class="rounded-2xl p-6 bg-slate-50 border border-slate-200/80 flex gap-4 hover:border-eco-300 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-calendar-xmark"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-base sm:text-lg">1. Forgetting to Water &amp; Travel Disruptions</h3>
+                        <p class="text-sm text-slate-600 mt-1.5">Busy work schedules or 3–10 day business/leisure trips leave indoor and balcony plants unattended, resulting in dehydration or plant loss.</p>
+                        <div class="mt-3 pt-3 border-t border-slate-200 text-xs sm:text-sm text-eco-700 font-semibold flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check mt-0.5 shrink-0"></i>
+                            <span>Target Solution: Continuous 24/7 soil moisture monitoring with remote status visibility.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl p-6 bg-slate-50 border border-slate-200/80 flex gap-4 hover:border-eco-300 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-droplet-slash"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-base sm:text-lg">2. Guessing Dosage Causing Root Rot or Dehydration</h3>
+                        <p class="text-sm text-slate-600 mt-1.5">Water evaporation varies drastically between sunny days, humid weather, and plant species; fixed manual watering causes overwatering or nutrient leaching.</p>
+                        <div class="mt-3 pt-3 border-t border-slate-200 text-xs sm:text-sm text-eco-700 font-semibold flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check mt-0.5 shrink-0"></i>
+                            <span>Target Solution: Direct root-zone capacitive sensing with adjustable T<sub>min</sub>–T<sub>max</sub> thresholds.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl p-6 bg-slate-50 border border-slate-200/80 flex gap-4 hover:border-eco-300 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-base sm:text-lg">3. Rigid Timer Limitations During Rain</h3>
+                        <p class="text-sm text-slate-600 mt-1.5">Basic electronic timers operate blindly on a clock schedule—continuing to pump water even during rainstorms when soil is saturated, flooding balcony floors.</p>
+                        <div class="mt-3 pt-3 border-t border-slate-200 text-xs sm:text-sm text-eco-700 font-semibold flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check mt-0.5 shrink-0"></i>
+                            <span>Target Solution: Moisture-driven actuation coupled with strict max-duration anti-overflow cutoffs.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl p-6 bg-slate-50 border border-slate-200/80 flex gap-4 hover:border-eco-300 transition-colors">
+                    <div class="w-12 h-12 rounded-2xl bg-tech-100 text-tech-600 flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-base sm:text-lg">4. Technical &amp; Safety Barriers of Raw DIY Kits</h3>
+                        <p class="text-sm text-slate-600 mt-1.5">Unpackaged hobbyist kits require manual wiring, firmware flashing, and exposed PCBs that corrode quickly and pose electrical hazards near water.</p>
+                        <div class="mt-3 pt-3 border-t border-slate-200 text-xs sm:text-sm text-eco-700 font-semibold flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check mt-0.5 shrink-0"></i>
+                            <span>Target Solution: Plug-and-play modular enclosure, isolated low-voltage DC power, and quick-release connectors.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Tab Switcher for Method & Model Comparisons -->
+            <div class="bg-slate-50 rounded-3xl p-5 sm:p-8 border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900">Architectural &amp; Control Benchmark</h3>
+                        <p class="text-sm text-slate-500">Switch tabs to compare irrigation strategies and IoT processing paradigms (Tables 2 &amp; 3)</p>
+                    </div>
+
+                    <!-- Tab Buttons -->
+                    <div class="inline-flex p-1.5 rounded-2xl bg-slate-200/90 self-start md:self-auto">
+                        <button type="button" id="tab-btn-methods" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition-all">
+                            1. Irrigation Control Methods (4)
+                        </button>
+                        <button type="button" id="tab-btn-models" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all">
+                            2. IoT Processing Models (3)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 1: 4 Irrigation Control Methods Table -->
+                <div id="tab-panel-methods" class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-900 text-white">
+                                <th class="p-4 font-semibold">Control Method</th>
+                                <th class="p-4 font-semibold">Operating Principle</th>
+                                <th class="p-4 font-semibold">Key Advantages</th>
+                                <th class="p-4 font-semibold">Limitations &amp; Risks</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-4 font-bold text-slate-800">Manual Watering</td>
+                                <td class="p-4 text-slate-600">Visual soil inspection and hand watering via can or hose.</td>
+                                <td class="p-4 text-slate-600">Zero hardware cost; allows direct inspection for pests/disease.</td>
+                                <td class="p-4 text-slate-500">Time-consuming; easily forgotten during busy weeks or travel.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-4 font-bold text-slate-800">Timer-Based</td>
+                                <td class="p-4 text-slate-600">Opens valve or pump on fixed daily clock intervals.</td>
+                                <td class="p-4 text-slate-600">Simple installation, low cost, long battery life.</td>
+                                <td class="p-4 text-slate-500">Blind watering during rain or wet soil causes root rot and water waste.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-4 font-bold text-slate-800">Single-Threshold Sensor</td>
+                                <td class="p-4 text-slate-600">Triggers pump immediately whenever moisture drops below one fixed point.</td>
+                                <td class="p-4 text-slate-600">Reacts directly to actual substrate dryness.</td>
+                                <td class="p-4 text-slate-500">Relay chattering near threshold; continuous overflow if sensor detaches.</td>
+                            </tr>
+                            <tr class="bg-eco-50/80 hover:bg-eco-50">
+                                <td class="p-4 font-extrabold text-eco-900 flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-eco-600 shrink-0"></span>
+                                    <span>Dual-Threshold + Safety + IoT (Proposed)</span>
+                                </td>
+                                <td class="p-4 text-eco-950 font-medium">Hysteresis pair (T<sub>min</sub>–T<sub>max</sub>), runtime caps, cooldowns &amp; remote telemetry.</td>
+                                <td class="p-4 text-eco-900 font-medium">Optimal moisture control, hardware longevity, overflow protection, remote access.</td>
+                                <td class="p-4 text-eco-800">Higher design complexity; requires initial sensor calibration per soil type.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- TAB 2: 3 IoT Data Processing Models -->
+                <div id="tab-panel-models" class="hidden grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="rounded-2xl p-6 border border-slate-200 bg-white">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-bold">MODEL 01</span>
+                            <i class="fa-solid fa-microchip text-slate-400 text-lg"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-lg mb-2">Edge Computing</h4>
+                        <p class="text-xs text-slate-600 mb-4 leading-relaxed">All sensor sampling, threshold comparisons, and relay switching run locally on the microcontroller.</p>
+                        <ul class="text-xs space-y-2 border-t border-slate-100 pt-3">
+                            <li class="text-emerald-700 flex items-start gap-2"><i class="fa-solid fa-plus mt-0.5"></i><span>Instantaneous response; 100% immune to Internet outages.</span></li>
+                            <li class="text-rose-600 flex items-start gap-2"><i class="fa-solid fa-minus mt-0.5"></i><span>Limited onboard log storage; cannot adjust settings remotely.</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="rounded-2xl p-6 border border-slate-200 bg-white">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-bold">MODEL 02</span>
+                            <i class="fa-solid fa-cloud text-slate-400 text-lg"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-lg mb-2">Cloud Computing</h4>
+                        <p class="text-xs text-slate-600 mb-4 leading-relaxed">Device streams raw sensor values to a remote server; server evaluates rules and sends actuation commands back.</p>
+                        <ul class="text-xs space-y-2 border-t border-slate-100 pt-3">
+                            <li class="text-emerald-700 flex items-start gap-2"><i class="fa-solid fa-plus mt-0.5"></i><span>Long-term historical analytics, rich charts, global access.</span></li>
+                            <li class="text-rose-600 flex items-start gap-2"><i class="fa-solid fa-minus mt-0.5"></i><span>Fails completely during Wi-Fi drops; introduces network latency &amp; server costs.</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="rounded-2xl p-6 border-2 border-eco-600 bg-eco-50/50 shadow-md relative">
+                        <span class="absolute -top-3 right-4 px-3 py-0.5 rounded-full bg-eco-600 text-white text-[11px] font-bold">Selected Architecture</span>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-eco-100 text-eco-800 font-mono text-xs font-bold">MODEL 03</span>
+                            <i class="fa-solid fa-network-wired text-eco-600 text-lg"></i>
+                        </div>
+                        <h4 class="font-bold text-eco-950 text-lg mb-2">Hybrid Offline-First Model</h4>
+                        <p class="text-xs text-eco-900 mb-4 leading-relaxed">Core watering loop and safety interlocks run locally on Edge; Cloud syncs telemetry and configuration when online.</p>
+                        <ul class="text-xs space-y-2 border-t border-eco-200/80 pt-3">
+                            <li class="text-eco-800 flex items-start gap-2"><i class="fa-solid fa-check text-eco-600 mt-0.5"></i><span>Combines deterministic local safety with convenient mobile control.</span></li>
+                            <li class="text-eco-800 flex items-start gap-2"><i class="fa-solid fa-check text-eco-600 mt-0.5"></i><span>Persists thresholds in Non-Volatile Storage (NVS) across reboots.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. 5-BLOCK SYSTEM ARCHITECTURE & SIGNAL FLOW ==================== -->
+    <section id="architecture" class="py-16 sm:py-24 bg-slate-900 text-white bg-dark-grid">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="text-xs font-mono font-bold uppercase tracking-widest text-eco-400">Section 2.4 • Block-Oriented System Design</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">5-Block System Architecture &amp; Signal Flows</h2>
+                <p class="text-slate-300 mt-3 text-sm sm:text-base">
+                    Click any functional block below to inspect its technical specifications, I/O communication interfaces, and component selection rationale.
+                </p>
+            </div>
+
+            <!-- Interactive 5-Block Grid + Detail Panel -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-12">
+                <!-- Left 7 cols: 5 Clickable Blocks -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Block 1 -->
+                    <button type="button" data-block="1" class="arch-btn text-left p-5 rounded-2xl bg-slate-800 border-2 border-eco-500 shadow-lg shadow-eco-500/10 transition-all hover:bg-slate-800">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-eco-500/20 text-eco-300 font-mono text-xs font-bold">BLOCK 01 • SENSING</span>
+                            <i class="fa-solid fa-temperature-half text-eco-400 text-lg"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-base">Sensing Block (SEN0193)</h3>
+                        <p class="text-xs text-slate-400 mt-1">Capacitive soil moisture probe + optional reservoir water-level float switch.</p>
+                    </button>
+
+                    <!-- Block 2 -->
+                    <button type="button" data-block="2" class="arch-btn text-left p-5 rounded-2xl bg-slate-800/60 border border-slate-700 hover:border-tech-400 transition-all hover:bg-slate-800">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-tech-500/20 text-tech-300 font-mono text-xs font-bold">BLOCK 02 • CONTROL</span>
+                            <i class="fa-solid fa-microchip text-tech-400 text-lg"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-base">Central Control Block (ESP32)</h3>
+                        <p class="text-xs text-slate-400 mt-1">ADC multi-sample filtering, hysteresis state machine, NVS memory storage.</p>
+                    </button>
+
+                    <!-- Block 3 -->
+                    <button type="button" data-block="3" class="arch-btn text-left p-5 rounded-2xl bg-slate-800/60 border border-slate-700 hover:border-amber-400 transition-all hover:bg-slate-800">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-mono text-xs font-bold">BLOCK 03 • ACTUATION</span>
+                            <i class="fa-solid fa-faucet-drip text-amber-400 text-lg"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-base">Power &amp; Actuation Block</h3>
+                        <p class="text-xs text-slate-400 mt-1">Optocoupler Relay / MOSFET + Mini DC Pump or NC Solenoid Valve.</p>
+                    </button>
+
+                    <!-- Block 4 -->
+                    <button type="button" data-block="4" class="arch-btn text-left p-5 rounded-2xl bg-slate-800/60 border border-slate-700 hover:border-purple-400 transition-all hover:bg-slate-800">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-purple-500/20 text-purple-300 font-mono text-xs font-bold">BLOCK 04 • NETWORK</span>
+                            <i class="fa-solid fa-wifi text-purple-400 text-lg"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-base">Network Communication Block</h3>
+                        <p class="text-xs text-slate-400 mt-1">Wi-Fi hybrid bidirectional telemetry, alerts, and remote threshold sync.</p>
+                    </button>
+
+                    <!-- Block 5 -->
+                    <button type="button" data-block="5" class="arch-btn sm:col-span-2 text-left p-5 rounded-2xl bg-slate-800/60 border border-slate-700 hover:border-emerald-400 transition-all hover:bg-slate-800">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold">BLOCK 05 • USER INTERFACE &amp; POWER</span>
+                            <i class="fa-solid fa-mobile-screen-button text-emerald-400 text-lg"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-base">User Interface Block &amp; Isolated DC Power</h3>
+                        <p class="text-xs text-slate-400 mt-1">Web/Mobile Dashboard, physical Emergency Stop (E-Stop) button, status LEDs, and isolated DC adapter.</p>
+                    </button>
+                </div>
+
+                <!-- Right 5 cols: Detailed Technical Specs Panel + Hardware Isometric Preview Card -->
+                <div class="lg:col-span-5 bg-slate-800 rounded-2xl p-6 sm:p-8 border border-slate-700 flex flex-col justify-between gap-6">
+                    <div id="arch-detail-content">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-eco-500/20 text-eco-300 font-mono text-xs font-bold mb-4">
+                            <i class="fa-solid fa-circle-nodes"></i>
+                            <span>Block 01 / 05 Specifications</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mb-3">Sensing Block (Capacitive Soil Moisture)</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-5">
+                            Captures real-time substrate moisture at the plant root zone and optionally monitors reservoir water levels to prevent dry-run pump damage.
+                        </p>
+                        <div class="space-y-3 text-xs sm:text-sm">
+                            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-700">
+                                <span class="text-eco-400 font-semibold block mb-1">Component Rationale (SEN0193 Principle):</span>
+                                <span class="text-slate-300">Unlike resistive probes that suffer rapid electrochemical corrosion, capacitive electrodes are insulated from soil contact, extending operational lifespan.</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-700">
+                                <span class="text-tech-400 font-semibold block mb-1">I/O Interface &amp; Calibration:</span>
+                                <span class="text-slate-300">Outputs Analog voltage to MCU ADC pin; requires 2-point calibration (dry air vs. saturated water/soil) and conformal moisture-proofing on upper electronics.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modular Hardware Schematic Preview Card -->
+                    <div class="rounded-xl bg-slate-900/95 border border-slate-700/90 p-3.5">
+                        <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-2">
+                            <span>HARDWARE ENCLOSURE &amp; GALVANIC ISOLATION PREVIEW</span>
+                            <span class="text-eco-400">DC 5V / 12V</span>
+                        </div>
+                        <svg viewBox="0 0 420 110" class="w-full h-auto block" role="img" aria-label="Galvanic Isolation and Modular Enclosure Schematic">
+                            <!-- Isolated Adapter -->
+                            <rect x="6" y="22" width="82" height="66" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+                            <text x="47" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#fbbf24">DC ADAPTER</text>
+                            <text x="47" y="65" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8" fill="#94a3b8">+30–50% Margin</text>
+
+                            <!-- Arrow 1 -->
+                            <line x1="88" y1="55" x2="122" y2="55" stroke="#f59e0b" stroke-width="2"/>
+                            <polygon points="122,51 130,55 122,59" fill="#f59e0b"/>
+
+                            <!-- ESP32 Logic Core -->
+                            <rect x="130" y="16" width="112" height="78" rx="12" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+                            <text x="186" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#6ee7b7">ESP32 + NVS</text>
+                            <text x="186" y="57" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8" fill="#d1fae5">ADC Filter &amp; Hysteresis</text>
+                            <rect x="148" y="67" width="76" height="16" rx="4" fill="#0f172a"/>
+                            <text x="186" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#38bdf8">3.3V Logic Rail</text>
+
+                            <!-- Optocoupler Barrier -->
+                            <line x1="242" y1="55" x2="282" y2="55" stroke="#38bdf8" stroke-width="2" stroke-dasharray="3 2"/>
+                            <rect x="252" y="39" width="22" height="32" rx="4" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1"/>
+                            <text x="263" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" font-weight="700" fill="#93c5fd">OPTO</text>
+
+                            <!-- Power Driver & Load -->
+                            <rect x="284" y="22" width="130" height="66" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
+                            <text x="349" y="47" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#93c5fd">MOSFET / RELAY</text>
+                            <text x="349" y="62" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8" fill="#cbd5e1">Flyback Diode + Pump</text>
+                            <text x="349" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#34d399">Fail-Safe Default OFF</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Separate Visual Signal & Energy Flows -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <!-- Flow 1: Local Control Loop -->
+                <div class="p-5 rounded-2xl bg-slate-800/80 border border-eco-500/40">
+                    <div class="flex items-center gap-2 text-eco-400 font-mono text-xs font-bold uppercase mb-3">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>Flow 1: Local Control Loop (Edge)</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-200">
+                        <span class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700">Soil &amp; Water Sensors</span>
+                        <i class="fa-solid fa-arrow-right text-eco-400 text-[10px]"></i>
+                        <span class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700">ESP32 (ADC + Safety)</span>
+                        <i class="fa-solid fa-arrow-right text-eco-400 text-[10px]"></i>
+                        <span class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700">Opto-Relay / MOSFET</span>
+                        <i class="fa-solid fa-arrow-right text-eco-400 text-[10px]"></i>
+                        <span class="px-2.5 py-1.5 rounded-lg bg-eco-600 text-white font-bold">Pump / Drip Emitters</span>
+                    </div>
+                </div>
+
+                <!-- Flow 2: IoT Sync Loop -->
+                <div class="p-5 rounded-2xl bg-slate-800/80 border border-tech-500/40">
+                    <div class="flex items-center gap-2 text-tech-400 font-mono text-xs font-bold uppercase mb-3">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                        <span>Flow 2: Bidirectional IoT Sync Loop</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-200">
+                        <span class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700">ESP32 MCU</span>
+                        <i class="fa-solid fa-arrow-right-arrow-left text-tech-400 text-[10px]"></i>
+                        <span class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700">Wi-Fi Module</span>
+                        <i class="fa-solid fa-arrow-right-arrow-left text-tech-400 text-[10px]"></i>
+                        <span class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700">Cloud Sync Service</span>
+                        <i class="fa-solid fa-arrow-right-arrow-left text-tech-400 text-[10px]"></i>
+                        <span class="px-2.5 py-1.5 rounded-lg bg-tech-600 text-white font-bold">Web / Mobile App</span>
+                    </div>
+                </div>
+
+                <!-- Flow 3: Isolated DC Power Supply -->
+                <div class="p-5 rounded-2xl bg-slate-800/80 border border-amber-500/40">
+                    <div class="flex items-center gap-2 text-amber-400 font-mono text-xs font-bold uppercase mb-3">
+                        <i class="fa-solid fa-plug-circle-bolt"></i>
+                        <span>Flow 3: Isolated DC Power Supply</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-200">
+                        <span class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700">AC 220V Mains</span>
+                        <i class="fa-solid fa-arrow-right text-amber-400 text-[10px]"></i>
+                        <span class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700">Isolated DC Adapter</span>
+                        <i class="fa-solid fa-arrow-right text-amber-400 text-[10px]"></i>
+                        <span class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700">3.3V/5V Logic Regulator</span>
+                        <span class="text-amber-400 font-bold">+</span>
+                        <span class="px-2.5 py-1.5 rounded-lg bg-amber-600 text-white font-bold">Fused Pump Rail</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. INTERACTIVE LIVE IOT SIMULATOR ==================== -->
+    <section id="simulator" class="py-16 sm:py-24 bg-gradient-to-b from-slate-100 to-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-10">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-eco-100 text-eco-800 font-mono text-xs font-bold mb-3">
+                    <span class="w-2 h-2 rounded-full bg-eco-600 animate-ping"></span>
+                    <span>INTERACTIVE EMBEDDED FIRMWARE SIMULATOR</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">Live IoT Watering System Simulator</h2>
+                <p class="text-slate-600 mt-2.5 text-sm sm:text-base">
+                    Interact with the proposed user dashboard and trigger real-time verification scenarios (<strong>TC-02, TC-03, TC-04, TC-05, TC-06, TC-07</strong>) to observe how the ESP32 firmware responds.
+                </p>
+            </div>
+
+            <!-- Main Simulator Console -->
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200/90 overflow-hidden">
+                <!-- Top Hardware Status Bar -->
+                <div class="bg-slate-900 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-eco-600 flex items-center justify-center shadow-inner">
+                            <i class="fa-solid fa-leaf text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-mono font-bold text-sm sm:text-base">VKU-ESP32-NODE-01</span>
+                                <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">Balcony Zone A</span>
+                            </div>
+                            <p class="text-xs font-mono text-slate-400">Firmware: Hybrid Offline-First v1.0 (Interactive Simulation)</p>
+                        </div>
+                    </div>
+
+                    <!-- Live Status Badges -->
+                    <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                        <div id="badge-wifi" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                            <i class="fa-solid fa-wifi"></i>
+                            <span>Wi-Fi: Connected</span>
+                        </div>
+                        <div id="badge-mode" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-tech-500/20 text-tech-300 border border-tech-500/30">
+                            <i class="fa-solid fa-robot"></i>
+                            <span>Mode: AUTO</span>
+                        </div>
+                        <div id="badge-pump" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-700 text-slate-300 border border-slate-600">
+                            <i class="fa-solid fa-power-off"></i>
+                            <span>Pump: OFF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Safety Interlock Banner -->
+                <div id="sim-alert-banner" class="hidden bg-rose-600 text-white px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold">
+                        <i class="fa-solid fa-triangle-exclamation text-lg animate-bounce"></i>
+                        <span id="sim-alert-text">Safety Interlock Engaged!</span>
+                    </div>
+                    <button id="btn-reset-fault-banner" type="button" class="px-3.5 py-1.5 rounded-lg bg-white text-rose-700 hover:bg-rose-50 text-xs font-bold shrink-0 shadow-sm">
+                        Reset Normal State
+                    </button>
+                </div>
+
+                <!-- 4 Live Status Cards Row -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-5 sm:px-7 sm:pt-7 pb-0">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="text-[11px] font-mono uppercase text-slate-500 block">Soil Moisture</span>
+                        <div class="flex items-center justify-between mt-1">
+                            <span id="card-moisture-val" class="text-2xl font-extrabold text-slate-900">48.0%</span>
+                            <span id="moisture-status-label" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">Optimal</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="text-[11px] font-mono uppercase text-slate-500 block">Actuator Status</span>
+                        <div class="flex items-center justify-between mt-1">
+                            <span id="card-pump-val" class="text-xl font-extrabold text-slate-700">IDLE (OFF)</span>
+                            <span class="text-[11px] font-mono text-slate-500" id="last-watered">Last: Never</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="text-[11px] font-mono uppercase text-slate-500 block">Network Telemetry</span>
+                        <div class="flex items-center justify-between mt-1">
+                            <span id="card-wifi-val" class="text-xl font-extrabold text-eco-700">ONLINE</span>
+                            <span class="text-[11px] font-mono text-slate-500">NVS Synced</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="text-[11px] font-mono uppercase text-slate-500 block">Active Safety Interlock</span>
+                        <div class="flex items-center justify-between mt-1">
+                            <span id="card-safety-val" class="text-sm sm:text-base font-extrabold text-emerald-700">ALL CLEAR</span>
+                            <span id="safety-timer-text" class="text-[11px] font-mono text-slate-500">Max 15s</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Simulator Grid (3 Columns) -->
+                <div class="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                    <!-- LEFT COLUMN (4 cols): Hysteresis Sliders & Gauge Bar -->
+                    <div class="lg:col-span-4 space-y-5">
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Hysteresis Range Visualizer</span>
+                                <span class="font-mono text-xs text-slate-500">ADC: <strong id="adc-value" class="text-slate-800">2140</strong></span>
+                            </div>
+
+                            <!-- Progress bar with Tmin and Tmax markers -->
+                            <div class="relative pt-6 pb-2">
+                                <div id="marker-tmin" style="left: 35%" class="absolute top-0 -translate-x-1/2 font-mono text-[10px] font-bold text-amber-600 whitespace-nowrap">
+                                    T<sub>min</sub>: 35%
+                                </div>
+                                <div id="marker-tmax" style="left: 65%" class="absolute top-0 -translate-x-1/2 font-mono text-[10px] font-bold text-tech-600 whitespace-nowrap">
+                                    T<sub>max</sub>: 65%
+                                </div>
+
+                                <div class="w-full h-4 rounded-full bg-slate-200 overflow-hidden relative">
+                                    <div id="moisture-bar" style="width: 48%" class="h-full bg-gradient-to-r from-amber-500 via-eco-500 to-tech-500 transition-all duration-300 rounded-full"></div>
+                                </div>
+                                <div id="line-tmin" style="left: 35%" class="absolute bottom-2 w-0.5 h-4 bg-amber-600"></div>
+                                <div id="line-tmax" style="left: 65%" class="absolute bottom-2 w-0.5 h-4 bg-tech-600"></div>
+                            </div>
+                        </div>
+
+                        <!-- Dual-Threshold Sliders -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-sliders text-eco-600"></i>
+                                    <span>Dual-Threshold Configuration</span>
+                                </h3>
+                                <span class="font-mono text-[11px] text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">NVS Flash</span>
+                            </div>
+
+                            <!-- Tmin Slider -->
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <label for="slider-tmin" class="text-amber-700">Start Threshold (T<sub>min</sub>)</label>
+                                    <span id="label-tmin" class="font-mono text-amber-700 font-bold">35%</span>
+                                </div>
+                                <input id="slider-tmin" type="range" min="15" max="55" value="35" class="w-full accent-amber-600 cursor-pointer">
+                                <p class="text-[11px] text-slate-500">Starts pump automatically when moisture drops below T<sub>min</sub>.</p>
+                            </div>
+
+                            <!-- Tmax Slider -->
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <label for="slider-tmax" class="text-tech-700">Stop Threshold (T<sub>max</sub>)</label>
+                                    <span id="label-tmax" class="font-mono text-tech-700 font-bold">65%</span>
+                                </div>
+                                <input id="slider-tmax" type="range" min="45" max="90" value="65" class="w-full accent-tech-600 cursor-pointer">
+                                <p class="text-[11px] text-slate-500">Stops pump automatically once moisture reaches T<sub>max</sub>.</p>
+                            </div>
+                        </div>
+
+                        <!-- Mode & Manual Override Controls -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <h3 class="font-bold text-slate-900 text-sm">Operation Mode &amp; Manual Control</h3>
+
+                            <div class="grid grid-cols-2 gap-2 p-1 bg-slate-200/80 rounded-xl">
+                                <button id="btn-mode-auto" type="button" class="py-2 px-3 rounded-lg text-xs font-bold bg-white text-eco-700 shadow-sm transition-all">
+                                    <i class="fa-solid fa-robot mr-1"></i> Auto Mode
+                                </button>
+                                <button id="btn-mode-manual" type="button" class="py-2 px-3 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all">
+                                    <i class="fa-solid fa-hand-pointer mr-1"></i> Manual Mode
+                                </button>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 pt-1">
+                                <button id="btn-water-now" type="button" class="py-3 px-4 rounded-xl bg-tech-600 hover:bg-tech-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-tech-600/20 flex items-center justify-center gap-2 transition-all active:scale-95">
+                                    <i class="fa-solid fa-faucet"></i>
+                                    <span>Water Now</span>
+                                </button>
+
+                                <button id="btn-estop" type="button" class="py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-rose-600/25 flex items-center justify-center gap-2 transition-all active:scale-95">
+                                    <i class="fa-solid fa-hand"></i>
+                                    <span>E-Stop</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MIDDLE COLUMN (4 cols): Real-Time HTML5 Canvas Line Chart -->
+                    <div class="lg:col-span-4 flex flex-col">
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                                        <i class="fa-solid fa-chart-line text-eco-600"></i>
+                                        <span>Real-Time Moisture Telemetry</span>
+                                    </h3>
+                                    <span class="font-mono text-[11px] font-medium text-slate-500">1Hz Sample</span>
+                                </div>
+                                <div class="relative w-full h-64 sm:h-72 bg-white rounded-xl border border-slate-200 p-2">
+                                    <canvas id="moisture-chart" class="w-full h-full block"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-600 font-medium">
+                                <span class="flex items-center gap-1.5"><span class="w-3 h-1 bg-eco-600 rounded inline-block"></span> Soil Moisture (%)</span>
+                                <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-tech-600 inline-block border-b border-dashed"></span> T<sub>max</sub> Stop</span>
+                                <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-amber-600 inline-block border-b border-dashed"></span> T<sub>min</sub> Start</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN (4 cols): Scenario Test Triggers & ESP32 Serial Log -->
+                    <div class="lg:col-span-4 flex flex-col justify-between space-y-5">
+                        <!-- Verification Scenario Triggers -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-flask-vial text-amber-600"></i>
+                                    <span>Verification Test Triggers</span>
+                                </h3>
+                                <button id="btn-reset-all" type="button" class="text-xs font-bold text-eco-700 hover:text-eco-800 underline">
+                                    Reset Normal State
+                                </button>
+                            </div>
+
+                            <div class="grid grid-cols-1 gap-2">
+                                <!-- TC-02: Simulate Hot Sun / Drying -->
+                                <button id="btn-sim-heatwave" type="button" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-300 transition-all flex items-center justify-between group">
+                                    <div>
+                                        <span class="text-xs font-bold text-slate-800 group-hover:text-amber-800 block">Simulate Hot Sun / Drying</span>
+                                        <span class="text-[11px] text-slate-500">Triggers TC-02: Moisture drops &lt; T<sub>min</sub></span>
+                                    </div>
+                                    <i class="fa-solid fa-sun text-amber-500"></i>
+                                </button>
+
+                                <!-- TC-05: Simulate Sensor Disconnect / Fault -->
+                                <button id="btn-sim-sensor-fault" type="button" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-300 transition-all flex items-center justify-between group">
+                                    <div>
+                                        <span class="text-xs font-bold text-slate-800 group-hover:text-rose-800 block">Simulate Sensor Disconnect / Fault</span>
+                                        <span class="text-[11px] text-slate-500">Triggers TC-05: Out-of-range lockout</span>
+                                    </div>
+                                    <i class="fa-solid fa-plug-circle-xmark text-rose-500"></i>
+                                </button>
+
+                                <!-- TC-06: Toggle Wi-Fi Offline Mode -->
+                                <button id="btn-sim-wifi" type="button" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-white hover:bg-tech-50 border border-slate-200 hover:border-tech-300 transition-all flex items-center justify-between group">
+                                    <div>
+                                        <span id="sim-wifi-title" class="text-xs font-bold text-slate-800 group-hover:text-tech-800 block">Toggle Wi-Fi Offline Mode</span>
+                                        <span class="text-[11px] text-slate-500">Tests TC-06: Offline-first local watering</span>
+                                    </div>
+                                    <i class="fa-solid fa-wifi text-tech-500"></i>
+                                </button>
+
+                                <!-- TC-03 & TC-04: Simulate Max Duration Timeout -->
+                                <button id="btn-sim-timeout" type="button" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-white hover:bg-purple-50 border border-slate-200 hover:border-purple-300 transition-all flex items-center justify-between group">
+                                    <div>
+                                        <span class="text-xs font-bold text-slate-800 group-hover:text-purple-800 block">Simulate Max Duration Timeout</span>
+                                        <span class="text-[11px] text-slate-500">Tests TC-03 (15s cutoff) &amp; TC-04 cooldown</span>
+                                    </div>
+                                    <i class="fa-solid fa-stopwatch text-purple-500"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- ESP32 Serial Console Log -->
+                        <div class="p-4 rounded-2xl bg-slate-950 text-slate-200 border border-slate-800 flex-1 flex flex-col min-h-[200px]">
+                            <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-800">
+                                <span class="font-mono text-xs font-bold text-eco-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-terminal"></i>
+                                    <span>ESP32 Serial Monitor (115200 baud)</span>
+                                </span>
+                                <button id="btn-clear-log" type="button" class="font-mono text-[11px] text-slate-400 hover:text-white">Clear</button>
+                            </div>
+                            <div id="system-log" class="font-mono text-[11px] space-y-1.5 overflow-y-auto max-h-44 pr-1">
+                                <!-- Live log entries inserted via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. MULTI-LAYERED SAFETY & 8 VERIFICATION TEST CASES ==================== -->
+    <section id="safety-testing" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="text-xs font-mono font-bold uppercase tracking-widest text-eco-600">Sections 2.4.3 &amp; 2.5.3 • Safety Engineering &amp; QA</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2">Multi-Layered Safety &amp; Verification Plan</h2>
+                <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                    Combining water and electronics requires strict fail-safe engineering. Every prototype must pass 100% of core safety scenarios (TC-02 through TC-08) prior to acceptance.
+                </p>
+            </div>
+
+            <!-- 5 Safety Protection Layers Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-16">
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-eco-400 transition-colors">
+                    <span class="w-8 h-8 rounded-xl bg-eco-600 text-white font-mono font-bold text-xs flex items-center justify-center mb-3">01</span>
+                    <h3 class="font-bold text-slate-900 text-sm mb-1.5">ADC Multi-Sample Filtering</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Samples consecutive ADC readings per cycle, discards outliers, and averages values before percentage conversion.</p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-rose-400 transition-colors">
+                    <span class="w-8 h-8 rounded-xl bg-rose-600 text-white font-mono font-bold text-xs flex items-center justify-center mb-3">02</span>
+                    <h3 class="font-bold text-slate-900 text-sm mb-1.5">Sensor Fault Detection</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Detects open-circuit or short-circuit voltages (detached probe or broken wire), locks pump, and alerts user.</p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-tech-400 transition-colors">
+                    <span class="w-8 h-8 rounded-xl bg-tech-600 text-white font-mono font-bold text-xs flex items-center justify-center mb-3">03</span>
+                    <h3 class="font-bold text-slate-900 text-sm mb-1.5">Dual-Threshold Hysteresis</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Activates watering below T<sub>min</sub> and stops at T<sub>max</sub>, creating a deadband that prevents relay chattering.</p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-400 transition-colors">
+                    <span class="w-8 h-8 rounded-xl bg-amber-600 text-white font-mono font-bold text-xs flex items-center justify-center mb-3">04</span>
+                    <h3 class="font-bold text-slate-900 text-sm mb-1.5">Max Runtime &amp; Cooldown</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Enforces maximum single-cycle watering cutoff to prevent flooding, followed by a soak cooldown timer.</p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-purple-400 transition-colors">
+                    <span class="w-8 h-8 rounded-xl bg-purple-600 text-white font-mono font-bold text-xs flex items-center justify-center mb-3">05</span>
+                    <h3 class="font-bold text-slate-900 text-sm mb-1.5">E-Stop &amp; Low-Water Lock</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Physical and app Emergency Stop holds highest priority; reservoir float sensor prevents dry-run motor burnout.</p>
+                </div>
+            </div>
+
+            <!-- Filterable/Searchable 8 Verification Test Cases Table (TC-01 to TC-08) -->
+            <div class="bg-slate-50 rounded-3xl p-5 sm:p-8 border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900">Technical Verification Plan (TC-01 to TC-08)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500">Proposed prototype acceptance test matrix (Table 9 of Research Report)</p>
+                    </div>
+                    <div class="relative w-full sm:w-64">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input id="tc-search-input" type="text" placeholder="Filter test cases (e.g. Wi-Fi, TC-05)..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-eco-500">
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-900 text-white">
+                                <th class="p-3.5 sm:p-4 font-mono font-semibold w-24">Test ID</th>
+                                <th class="p-3.5 sm:p-4 font-semibold">Verification Item</th>
+                                <th class="p-3.5 sm:p-4 font-semibold">Test Condition &amp; Procedure</th>
+                                <th class="p-3.5 sm:p-4 font-semibold">Acceptance Criteria</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tc-table-body" class="divide-y divide-slate-200">
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3.5 sm:p-4 font-mono font-bold text-eco-700">TC-01</td>
+                                <td class="p-3.5 sm:p-4 font-bold text-slate-900">Sensor Reading Stability</td>
+                                <td class="p-3.5 sm:p-4 text-slate-600">Place probe in dry, moderately moist, and wet soil samples; log ADC values continuously over several hours.</td>
+                                <td class="p-3.5 sm:p-4 text-slate-700">Filtered values remain within a narrow variance band and clearly distinguish dry, optimal, and wet states.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3.5 sm:p-4 font-mono font-bold text-eco-700">TC-02</td>
+                                <td class="p-3.5 sm:p-4 font-bold text-slate-900">Dual-Threshold Hysteresis</td>
+                                <td class="p-3.5 sm:p-4 text-slate-600">Simulate soil moisture dropping below T<sub>min</sub> and gradually rising past T<sub>max</sub>.</td>
+                                <td class="p-3.5 sm:p-4 text-slate-700">Pump starts only when moisture &lt; T<sub>min</sub>, stays active inside deadband, and stops immediately at T<sub>max</sub>.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3.5 sm:p-4 font-mono font-bold text-eco-700">TC-03</td>
+                                <td class="p-3.5 sm:p-4 font-bold text-slate-900">Max Watering Duration Cutoff</td>
+                                <td class="p-3.5 sm:p-4 text-slate-600">Keep sensor dry continuously after the pump has started running.</td>
+                                <td class="p-3.5 sm:p-4 text-slate-700">System cuts off pump automatically at exact configured max runtime and enters lockout/alert state.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3.5 sm:p-4 font-mono font-bold text-eco-700">TC-04</td>
+                                <td class="p-3.5 sm:p-4 font-bold text-slate-900">Minimum Soak Cooldown Timer</td>
+                                <td class="p-3.5 sm:p-4 text-slate-600">Immediately after a watering cycle ends, maintain sensor reading below T<sub>min</sub>.</td>
+                                <td class="p-3.5 sm:p-4 text-slate-700">Pump is prevented from re-triggering until the configured cooldown timer expires.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3.5 sm:p-4 font-mono font-bold text-eco-700">TC-05</td>
+                                <td class="p-3.5 sm:p-4 font-bold text-slate-900">Sensor Fault Handling</td>
+                                <td class="p-3.5 sm:p-4 text-slate-600">Unplug sensor connector or sever signal wire while system is in Auto mode.</td>
+                                <td class="p-3.5 sm:p-4 text-slate-700">MCU detects out-of-range voltage, blocks pump activation, and dispatches a clear fault alert.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3.5 sm:p-4 font-mono font-bold text-eco-700">TC-06</td>
+                                <td class="p-3.5 sm:p-4 font-bold text-slate-900">Offline-First Operation</td>
+                                <td class="p-3.5 sm:p-4 text-slate-600">Power off Wi-Fi router, then allow soil moisture to drop below T<sub>min</sub>.</td>
+                                <td class="p-3.5 sm:p-4 text-slate-700">System executes autonomous watering and safety cutoffs using NVS settings; resyncs once Wi-Fi returns.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3.5 sm:p-4 font-mono font-bold text-eco-700">TC-07</td>
+                                <td class="p-3.5 sm:p-4 font-bold text-slate-900">Manual Override &amp; E-Stop</td>
+                                <td class="p-3.5 sm:p-4 text-slate-600">Send start/stop commands from app and press physical E-Stop button while pump is active.</td>
+                                <td class="p-3.5 sm:p-4 text-slate-700">Pump halts instantaneously upon stop command; UI accurately reflects physical load state.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3.5 sm:p-4 font-mono font-bold text-eco-700">TC-08</td>
+                                <td class="p-3.5 sm:p-4 font-bold text-slate-900">Power-Loss Recovery Safety</td>
+                                <td class="p-3.5 sm:p-4 text-slate-600">Cut AC mains power abruptly while pump is running, then restore power.</td>
+                                <td class="p-3.5 sm:p-4 text-slate-700">Controller boots cleanly with pump OFF by default; never triggers unintended startup surge.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. COMMERCIALIZATION STRATEGY, 3 TIERS & 5-STAGE ROADMAP ==================== -->
+    <section id="commercialization" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="text-xs font-mono font-bold uppercase tracking-widest text-eco-600">Section 2.6 &amp; Chapter 3 • Go-To-Market &amp; R&amp;D Plan</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2">Commercialization Strategy &amp; 5-Stage Roadmap</h2>
+                <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                    Following a <strong>“Lean Core — Modular Expansion”</strong> product architecture to keep entry pricing accessible while preserving uncompromising electrical and water safety standards.
+                </p>
+            </div>
+
+            <!-- 3 Configuration Tiers Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <!-- Tier 1 -->
+                <div class="rounded-3xl p-6 sm:p-7 border border-slate-200 bg-white flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-mono text-xs font-bold mb-4">TIER 1 • MINIMAL LOCAL</span>
+                        <h3 class="text-xl font-extrabold text-slate-900">Entry Local Kit (1–2 Pots)</h3>
+                        <p class="text-xs text-slate-500 mt-1">Designed for 1–2 small indoor/balcony pots focusing on autonomous local watering.</p>
+
+                        <ul class="mt-6 space-y-3 text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-eco-600 mt-1"></i><span>01 capacitive soil moisture probe + basic MCU &amp; status LEDs.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-eco-600 mt-1"></i><span>01 mini DC pump, single driver circuit, tubing &amp; 2 drip emitters.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-eco-600 mt-1"></i><span>Basic protective enclosure with full dual-threshold hysteresis logic.</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <span class="text-xs font-semibold text-slate-500 block">Cost Structure Status:</span>
+                        <span class="text-xs font-bold text-slate-800">Base BOM Framework (Awaiting supplier quotes)</span>
+                    </div>
+                </div>
+
+                <!-- Tier 2 (Standard - Highlighted) -->
+                <div class="rounded-3xl p-6 sm:p-7 border-2 border-eco-600 bg-white shadow-xl shadow-eco-600/10 flex flex-col justify-between relative">
+                    <span class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-eco-600 text-white text-xs font-bold shadow">
+                        Core Commercial Target
+                    </span>
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-eco-100 text-eco-800 font-mono text-xs font-bold mb-4">TIER 2 • STANDARD WI-FI</span>
+                        <h3 class="text-xl font-extrabold text-slate-900">Smart Home Balcony Kit (2–6 Pots)</h3>
+                        <p class="text-xs text-slate-500 mt-1">Single watering zone (2–6 pots) with remote Wi-Fi monitoring &amp; water-level safety.</p>
+
+                        <ul class="mt-6 space-y-3 text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-eco-600 mt-1"></i><span><strong>Wi-Fi MCU (ESP32)</strong> supporting Hybrid Offline-First sync.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-eco-600 mt-1"></i><span>01 capacitive soil probe + <strong>01 reservoir water-level sensor</strong>.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-eco-600 mt-1"></i><span>Opto-isolated relay/MOSFET, mini pump/solenoid &amp; 6-way manifold.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-eco-600 mt-1"></i><span>Splash-resistant enclosure with physical E-Stop button.</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <span class="text-xs font-semibold text-eco-700 block">Primary Customer Segment:</span>
+                        <span class="text-xs font-bold text-slate-900">Urban apartments &amp; frequent travelers</span>
+                    </div>
+                </div>
+
+                <!-- Tier 3 -->
+                <div class="rounded-3xl p-6 sm:p-7 border border-slate-200 bg-white flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-tech-100 text-tech-800 font-mono text-xs font-bold mb-4">TIER 3 • MULTI-ZONE PRO</span>
+                        <h3 class="text-xl font-extrabold text-slate-900">Multi-Zone Studio Kit (2–4 Zones)</h3>
+                        <p class="text-xs text-slate-500 mt-1">Independent moisture zones for diverse plant species (succulents, orchids, foliage).</p>
+
+                        <ul class="mt-6 space-y-3 text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-tech-600 mt-1"></i><span>Multiple soil probes per zone + water-level &amp; flow-rate sensors.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-tech-600 mt-1"></i><span>Multi-channel solenoid valve manifold &amp; sediment inline filter.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-tech-600 mt-1"></i><span>High-ingress protection enclosure + optional on-site setup &amp; maintenance.</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <span class="text-xs font-semibold text-slate-500 block">Primary Customer Segment:</span>
+                        <span class="text-xs font-bold text-slate-800">Small offices, green cafés &amp; rooftop gardens</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transparent Cost & BOM Note -->
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 text-xs text-slate-600 mb-16 flex items-start gap-3">
+                <i class="fa-solid fa-file-invoice-dollar text-eco-600 text-base mt-0.5 shrink-0"></i>
+                <span><strong>Transparent Cost &amp; BOM Methodology:</strong> Because component suppliers have not yet been finalized, this report avoids fabricated retail prices. Instead, it establishes a standardized Bill of Materials (BOM) template accounting for PCB fabrication, assembly, QC testing, packaging, cloud hosting overhead, marketing, and warranty support prior to final pricing.</span>
+            </div>
+
+            <!-- Commercial Risk Matrix (5 Key Risks & Mitigations) -->
+            <div class="mb-16">
+                <h3 class="text-xl font-bold text-slate-900 mb-4">Commercial Risk Matrix &amp; Mitigation Strategies (Table 11)</h3>
+                <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-900 text-white">
+                                <th class="p-4 font-semibold">Commercial Risk</th>
+                                <th class="p-4 font-semibold w-32">Impact Level</th>
+                                <th class="p-4 font-semibold">Root Cause</th>
+                                <th class="p-4 font-semibold">Preventive &amp; Mitigation Strategy</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-4 font-bold text-slate-900">1. User Installation Hesitation</td>
+                                <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700">High</span></td>
+                                <td class="p-4 text-slate-600">Non-technical users fear electrical wiring, plumbing leaks, or complex Wi-Fi pairing.</td>
+                                <td class="p-4 text-slate-700">Color-coded keyed connectors (foolproof), pre-assembled tubing kits, and concise visual setup guides.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-4 font-bold text-slate-900">2. Price Competition vs. Timers</td>
+                                <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700">High</span></td>
+                                <td class="p-4 text-slate-600">Basic mechanical/digital timers have very low upfront cost.</td>
+                                <td class="p-4 text-slate-700">Emphasize true moisture-based watering, anti-flooding safety, and travel peace-of-mind; offer cost-optimized Tier 1/2.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-4 font-bold text-slate-900">3. High Warranty Rate in Humidity</td>
+                                <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Med – High</span></td>
+                                <td class="p-4 text-slate-600">Probe corrosion, water splash on PCBs, or pump burnout from dry reservoirs.</td>
+                                <td class="p-4 text-slate-700">Use insulated capacitive probes, dry-run float lockouts, and modular plug-in replacement parts.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-4 font-bold text-slate-900">4. Network &amp; Cloud Dependency</td>
+                                <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-tech-100 text-tech-800">Medium</span></td>
+                                <td class="p-4 text-slate-600">Unstable home Wi-Fi or scaling cloud server maintenance costs.</td>
+                                <td class="p-4 text-slate-700">Guarantee autonomous Offline-first edge operation and optimize telemetry polling intervals.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-4 font-bold text-slate-900">5. Poor Calibration Experience</td>
+                                <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-tech-100 text-tech-800">Medium</span></td>
+                                <td class="p-4 text-slate-600">Different potting mixes (loam, coco coir, perlite) have varying dielectric properties.</td>
+                                <td class="p-4 text-slate-700">Provide preset plant profiles and an in-app step-by-step guided calibration wizard.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 5-Stage R&D Roadmap Timeline -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-8">
+                    <div>
+                        <span class="text-xs font-mono font-bold uppercase tracking-wider text-tech-600">Section 3.3.4 • Future Execution Plan</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">5-Stage Product Development Roadmap</h3>
+                    </div>
+                    <span class="text-xs font-mono font-semibold text-eco-800 bg-eco-50 px-3 py-1.5 rounded-xl border border-eco-200 self-start sm:self-auto">
+                        Current Status: Conceptual Design Complete
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 relative">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-eco-600 text-white font-mono text-xs font-bold mb-2">STAGE 1</span>
+                        <h4 class="font-bold text-slate-900 text-sm">Demand Validation Survey</h4>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Survey 50–100 urban plant owners &amp; office staff to validate priority features and acceptable price bands.</p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-eco-600 text-white font-mono text-xs font-bold mb-2">STAGE 2</span>
+                        <h4 class="font-bold text-slate-900 text-sm">Detailed PCB &amp; BOM Design</h4>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Finalize sourced component quotes (BOM), design schematics, custom PCB layout, and UI wireframes.</p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-tech-600 text-white font-mono text-xs font-bold mb-2">STAGE 3</span>
+                        <h4 class="font-bold text-slate-900 text-sm">Prototype &amp; TC-01..08 Testing</h4>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Assemble physical prototype, flash embedded firmware, and pass 100% of verification cases TC-01 to TC-08.</p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-tech-600 text-white font-mono text-xs font-bold mb-2">STAGE 4</span>
+                        <h4 class="font-bold text-slate-900 text-sm">Field &amp; Non-Tech User Trial</h4>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Deploy across varied soil substrates and invite non-technical testers to evaluate setup ease and sensor durability.</p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-900 text-white font-mono text-xs font-bold mb-2">STAGE 5</span>
+                        <h4 class="font-bold text-slate-900 text-sm">Small-Batch Commercial Prep</h4>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Lock small-batch unit economics, factory QC checklist, warranty terms, and B2C e-commerce launch.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. ACADEMIC FOOTER & INTERACTIVE GLOSSARY ==================== -->
+    <footer class="bg-slate-950 text-slate-300 pt-16 pb-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Interactive Accordion Glossary of Key IoT Terms (Appendix A) -->
+            <div class="mb-14 bg-slate-900/90 rounded-3xl p-6 sm:p-8 border border-slate-800">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div>
+                        <span class="text-xs font-mono font-bold uppercase tracking-wider text-eco-400">Appendix A • Technical Reference</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mt-1">Glossary of Key IoT &amp; Embedded Engineering Terms</h3>
+                    </div>
+                    <span class="text-xs text-slate-400">Click any term to expand definition</span>
+                </div>
+
+                <div id="glossary-accordion" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <!-- Glossary items injected/handled cleanly -->
+                    <div class="glossary-item rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
+                        <button type="button" class="glossary-toggle w-full text-left px-4 py-3 flex items-center justify-between text-xs sm:text-sm font-bold text-white hover:text-eco-400">
+                            <span>IoT (Internet of Things)</span>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition-transform"></i>
+                        </button>
+                        <div class="glossary-content hidden px-4 pb-3.5 text-xs text-slate-400 leading-relaxed border-t border-slate-800/80 pt-2.5">
+                            A network of physical objects embedded with sensors, software, and connectivity to collect and exchange data over the Internet (e.g., a planter reporting soil moisture to a smartphone).
+                        </div>
+                    </div>
+
+                    <div class="glossary-item rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
+                        <button type="button" class="glossary-toggle w-full text-left px-4 py-3 flex items-center justify-between text-xs sm:text-sm font-bold text-white hover:text-eco-400">
+                            <span>Sensor</span>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition-transform"></i>
+                        </button>
+                        <div class="glossary-content hidden px-4 pb-3.5 text-xs text-slate-400 leading-relaxed border-t border-slate-800/80 pt-2.5">
+                            A transducer that detects a physical environmental parameter (such as soil dielectric permittivity/moisture) and converts it into a measurable electrical signal.
+                        </div>
+                    </div>
+
+                    <div class="glossary-item rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
+                        <button type="button" class="glossary-toggle w-full text-left px-4 py-3 flex items-center justify-between text-xs sm:text-sm font-bold text-white hover:text-eco-400">
+                            <span>MCU (Microcontroller)</span>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition-transform"></i>
+                        </button>
+                        <div class="glossary-content hidden px-4 pb-3.5 text-xs text-slate-400 leading-relaxed border-t border-slate-800/80 pt-2.5">
+                            An integrated circuit containing a processor core, memory, and programmable I/O peripherals acting as the embedded “brain” of the irrigation controller (e.g., ESP32).
+                        </div>
+                    </div>
+
+                    <div class="glossary-item rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
+                        <button type="button" class="glossary-toggle w-full text-left px-4 py-3 flex items-center justify-between text-xs sm:text-sm font-bold text-white hover:text-eco-400">
+                            <span>Edge Computing</span>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition-transform"></i>
+                        </button>
+                        <div class="glossary-content hidden px-4 pb-3.5 text-xs text-slate-400 leading-relaxed border-t border-slate-800/80 pt-2.5">
+                            Performing computation and control decisions directly on the local device rather than relying on remote servers, ensuring uninterrupted safe watering during Internet outages.
+                        </div>
+                    </div>
+
+                    <div class="glossary-item rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
+                        <button type="button" class="glossary-toggle w-full text-left px-4 py-3 flex items-center justify-between text-xs sm:text-sm font-bold text-white hover:text-eco-400">
+                            <span>Cloud Computing</span>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition-transform"></i>
+                        </button>
+                        <div class="glossary-content hidden px-4 pb-3.5 text-xs text-slate-400 leading-relaxed border-t border-slate-800/80 pt-2.5">
+                            Remote Internet-hosted servers used to store historical moisture logs, synchronize configuration states, and allow users to monitor plants from anywhere.
+                        </div>
+                    </div>
+
+                    <div class="glossary-item rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
+                        <button type="button" class="glossary-toggle w-full text-left px-4 py-3 flex items-center justify-between text-xs sm:text-sm font-bold text-white hover:text-eco-400">
+                            <span>Actuator</span>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition-transform"></i>
+                        </button>
+                        <div class="glossary-content hidden px-4 pb-3.5 text-xs text-slate-400 leading-relaxed border-t border-slate-800/80 pt-2.5">
+                            A physical component that receives an electrical control signal and produces mechanical action—such as a mini DC water pump or normally-closed solenoid valve.
+                        </div>
+                    </div>
+
+                    <div class="glossary-item rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
+                        <button type="button" class="glossary-toggle w-full text-left px-4 py-3 flex items-center justify-between text-xs sm:text-sm font-bold text-white hover:text-eco-400">
+                            <span>Driver / Relay</span>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition-transform"></i>
+                        </button>
+                        <div class="glossary-content hidden px-4 pb-3.5 text-xs text-slate-400 leading-relaxed border-t border-slate-800/80 pt-2.5">
+                            An intermediate power-switching circuit (optocoupler relay or MOSFET with flyback diode) allowing low-current MCU GPIO pins to safely switch higher-current pumps.
+                        </div>
+                    </div>
+
+                    <div class="glossary-item rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
+                        <button type="button" class="glossary-toggle w-full text-left px-4 py-3 flex items-center justify-between text-xs sm:text-sm font-bold text-white hover:text-eco-400">
+                            <span>Hysteresis (Deadband)</span>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition-transform"></i>
+                        </button>
+                        <div class="glossary-content hidden px-4 pb-3.5 text-xs text-slate-400 leading-relaxed border-t border-slate-800/80 pt-2.5">
+                            Using two separate thresholds—a lower start point (T<sub>min</sub>) and higher stop point (T<sub>max</sub>)—to prevent rapid on/off pump oscillation around a single threshold.
+                        </div>
+                    </div>
+
+                    <div class="glossary-item rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
+                        <button type="button" class="glossary-toggle w-full text-left px-4 py-3 flex items-center justify-between text-xs sm:text-sm font-bold text-white hover:text-eco-400">
+                            <span>Prototype</span>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition-transform"></i>
+                        </button>
+                        <div class="glossary-content hidden px-4 pb-3.5 text-xs text-slate-400 leading-relaxed border-t border-slate-800/80 pt-2.5">
+                            An early physical engineering build constructed to validate circuit design, embedded firmware logic, and safety test cases prior to commercial manufacturing.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academic Attribution & Scientific Integrity Disclaimer -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
+                <div class="lg:col-span-5 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-eco-600 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-university"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-white text-base">THE UNIVERSITY OF DANANG</h4>
+                            <p class="text-xs font-bold text-eco-400">VIETNAM – KOREA UNIVERSITY OF INFORMATION AND COMMUNICATION TECHNOLOGY (VKU)</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Faculty of Computer Engineering and Electronics • Course: Introduction to Major and Soft Skills • Submitted in Da Nang, November 30, 2026.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-4 space-y-2 text-xs">
+                    <h4 class="font-bold uppercase tracking-wider text-white">Project Authors &amp; Advisor</h4>
+                    <p class="text-slate-300"><strong>Students (Class 26GCE, K26):</strong> Nguyen Duc Anh Khoa, Vu Hong Khanh, Nguyen Hoang Vu</p>
+                    <p class="text-eco-400"><strong>Advisor:</strong> M.Sc. Nguyen Thi Huyen Trang</p>
+                </div>
+
+                <div class="lg:col-span-3 space-y-2 text-xs">
+                    <h4 class="font-bold uppercase tracking-wider text-amber-400">Scientific Integrity Disclaimer</h4>
+                    <p class="text-slate-400 leading-relaxed">
+                        This project represents a theoretical/conceptual R&amp;D proposal without fabricated hardware test data. All specifications and commercial models serve as design targets for upcoming engineering courses.
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <p>© 2026 Class 26GCE Research Team — Faculty of Computer Engineering &amp; Electronics, VKU. All rights reserved.</p>
+                <a href="#overview" class="text-eco-400 hover:text-eco-300 font-semibold flex items-center gap-1.5">
+                    <span>Back to Top</span>
+                    <i class="fa-solid fa-arrow-up"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Navigation Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 2. Market Comparison Tab Switcher
+            const tabBtnMethods = document.getElementById('tab-btn-methods');
+            const tabBtnModels = document.getElementById('tab-btn-models');
+            const tabPanelMethods = document.getElementById('tab-panel-methods');
+            const tabPanelModels = document.getElementById('tab-panel-models');
+
+            tabBtnMethods.addEventListener('click', () => {
+                tabBtnMethods.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition-all';
+                tabBtnModels.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all';
+                tabPanelMethods.classList.remove('hidden');
+                tabPanelModels.classList.add('hidden');
+            });
+
+            tabBtnModels.addEventListener('click', () => {
+                tabBtnModels.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition-all';
+                tabBtnMethods.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all';
+                tabPanelModels.classList.remove('hidden');
+                tabPanelMethods.classList.add('hidden');
+            });
+
+            // 3. Interactive 5-Block Architecture Selector
+            const archData = {
+                1: {
+                    badge: 'Block 01 / 05 Specifications',
+                    title: 'Sensing Block (Capacitive Soil Moisture)',
+                    desc: 'Captures real-time substrate moisture at the plant root zone and optionally monitors reservoir water levels to prevent dry-run pump damage.',
+                    point1Title: 'Component Rationale (SEN0193 Principle):',
+                    point1Text: 'Unlike resistive probes that suffer rapid electrochemical corrosion, capacitive electrodes are insulated from soil contact, extending operational lifespan.',
+                    point2Title: 'I/O Interface & Calibration:',
+                    point2Text: 'Outputs Analog voltage to MCU ADC pin; requires 2-point calibration (dry air vs. saturated water/soil) and conformal moisture-proofing on upper electronics.'
+                },
+                2: {
+                    badge: 'Block 02 / 05 Specifications',
+                    title: 'Central Control Block (ESP32 MCU)',
+                    desc: 'Acts as the embedded brain: executes multi-sample ADC noise filtering, evaluates 5 safety interlocks, runs dual-threshold hysteresis logic, and persists settings in Non-Volatile Storage (NVS).',
+                    point1Title: 'Integrated Wi-Fi Architecture:',
+                    point1Text: 'Eliminates external Wi-Fi daughterboards, reduces loose wire junctions, lowers BOM cost, and leverages mature Arduino / ESP-IDF ecosystems.',
+                    point2Title: 'Offline-First Autonomy:',
+                    point2Text: 'Core irrigation loops execute deterministically on the MCU even when home Wi-Fi or cloud servers go offline.'
+                },
+                3: {
+                    badge: 'Block 03 / 05 Specifications',
+                    title: 'Power & Actuation Block',
+                    desc: 'Amplifies low-current MCU GPIO control signals to safely switch a mini DC submersible pump (5V–12V) or a Normally Closed (NC) solenoid valve.',
+                    point1Title: 'Galvanic & Inductive Protection:',
+                    point1Text: 'Uses optocoupler-isolated relays or MOSFET driver stages equipped with flyback diodes to shield the MCU from inductive voltage spikes.',
+                    point2Title: 'Drip Irrigation Hydraulics:',
+                    point2Text: 'Flexible tubing, T-splitters, and pressure-compensating drip emitters deliver water directly to roots without splashing electronics.'
+                },
+                4: {
+                    badge: 'Block 04 / 05 Specifications',
+                    title: 'Network Communication Block',
+                    desc: 'Maintains bidirectional wireless connectivity over local Wi-Fi to stream periodic moisture telemetry, push urgent fault alerts, and sync user threshold updates.',
+                    point1Title: 'Closed-Loop State Verification:',
+                    point1Text: 'The dashboard only updates pump status after receiving hardware state confirmation back from the ESP32 controller.',
+                    point2Title: 'Automatic Reconnection:',
+                    point2Text: 'Automatically reconnects upon router recovery and reconciles cached event logs.'
+                },
+                5: {
+                    badge: 'Block 05 / 05 Specifications',
+                    title: 'User Interface & Isolated DC Power Block',
+                    desc: 'Delivers an intuitive Vietnamese/English dashboard on mobile or web, paired with a hardware Emergency Stop (E-Stop) button, status LEDs, and isolated DC power.',
+                    point1Title: 'Electrical Safety Standards:',
+                    point1Text: 'Powered by a certified low-voltage isolated DC adapter rated with a 30–50% current headroom to prevent brownout resets during pump startup.',
+                    point2Title: 'Modular Maintainability:',
+                    point2Text: 'Splash-resistant housing mounted above reservoir water level with quick-disconnect plugs for solder-free sensor replacement.'
+                }
+            };
+
+            const archButtons = document.querySelectorAll('.arch-btn');
+            const archDetailContainer = document.getElementById('arch-detail-content');
+
+            archButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const blockId = btn.getAttribute('data-block');
+                    const data = archData[blockId];
+                    if (!data) return;
+
+                    archButtons.forEach(b => {
+                        b.classList.remove('border-2', 'border-eco-500', 'bg-slate-800', 'shadow-lg');
+                        b.classList.add('border', 'border-slate-700', 'bg-slate-800/60');
+                    });
+                    btn.classList.remove('border', 'border-slate-700', 'bg-slate-800/60');
+                    btn.classList.add('border-2', 'border-eco-500', 'bg-slate-800', 'shadow-lg');
+
+                    archDetailContainer.innerHTML = `
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-eco-500/20 text-eco-300 font-mono text-xs font-bold mb-4">
+                            <i class="fa-solid fa-circle-nodes"></i>
+                            <span>${data.badge}</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white mb-3">${data.title}</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-5">${data.desc}</p>
+                        <div class="space-y-3 text-xs sm:text-sm">
+                            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-700">
+                                <span class="text-eco-400 font-semibold block mb-1">${data.point1Title}</span>
+                                <span class="text-slate-300">${data.point1Text}</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-700">
+                                <span class="text-tech-400 font-semibold block mb-1">${data.point2Title}</span>
+                                <span class="text-slate-300">${data.point2Text}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+            });
+
+            // 4. INTERACTIVE LIVE IOT SIMULATOR
+            const simState = {
+                moisture: 48.0,
+                tmin: 35,
+                tmax: 65,
+                mode: 'AUTO',
+                pumpOn: false,
+                wifiConnected: true,
+                sensorFault: false,
+                estopActive: false,
+                timeoutLock: false,
+                simulateStuckSoil: false,
+                pumpRunSeconds: 0,
+                maxPumpSeconds: 15,
+                cooldownSeconds: 0,
+                history: Array(28).fill(48.0)
+            };
+
+            // DOM References
+            const cardMoistureVal = document.getElementById('card-moisture-val');
+            const cardPumpVal = document.getElementById('card-pump-val');
+            const cardWifiVal = document.getElementById('card-wifi-val');
+            const cardSafetyVal = document.getElementById('card-safety-val');
+
+            const elAdcVal = document.getElementById('adc-value');
+            const elLastWatered = document.getElementById('last-watered');
+            const elMoistureBar = document.getElementById('moisture-bar');
+            const elMoistureStatus = document.getElementById('moisture-status-label');
+            const elSafetyTimer = document.getElementById('safety-timer-text');
+
+            const sliderTmin = document.getElementById('slider-tmin');
+            const sliderTmax = document.getElementById('slider-tmax');
+            const labelTmin = document.getElementById('label-tmin');
+            const labelTmax = document.getElementById('label-tmax');
+            const markerTmin = document.getElementById('marker-tmin');
+            const markerTmax = document.getElementById('marker-tmax');
+            const lineTmin = document.getElementById('line-tmin');
+            const lineTmax = document.getElementById('line-tmax');
+
+            const badgeWifi = document.getElementById('badge-wifi');
+            const badgeMode = document.getElementById('badge-mode');
+            const badgePump = document.getElementById('badge-pump');
+
+            const alertBanner = document.getElementById('sim-alert-banner');
+            const alertText = document.getElementById('sim-alert-text');
+            const btnResetFaultBanner = document.getElementById('btn-reset-fault-banner');
+            const btnResetAll = document.getElementById('btn-reset-all');
+
+            const btnModeAuto = document.getElementById('btn-mode-auto');
+            const btnModeManual = document.getElementById('btn-mode-manual');
+            const btnWaterNow = document.getElementById('btn-water-now');
+            const btnEstop = document.getElementById('btn-estop');
+
+            const btnSimHeatwave = document.getElementById('btn-sim-heatwave');
+            const btnSimWifi = document.getElementById('btn-sim-wifi');
+            const simWifiTitle = document.getElementById('sim-wifi-title');
+            const btnSimSensorFault = document.getElementById('btn-sim-sensor-fault');
+            const btnSimTimeout = document.getElementById('btn-sim-timeout');
+
+            const elSystemLog = document.getElementById('system-log');
+            const btnClearLog = document.getElementById('btn-clear-log');
+
+            function addLog(message, type = 'info') {
+                const now = new Date();
+                const timeStr = now.toTimeString().split(' ')[0];
+                const line = document.createElement('div');
+
+                let colorClass = 'text-slate-300';
+                if (type === 'success') colorClass = 'text-eco-400';
+                if (type === 'warn') colorClass = 'text-amber-400';
+                if (type === 'error') colorClass = 'text-rose-400 font-semibold';
+                if (type === 'tech') colorClass = 'text-tech-400';
+
+                line.className = `${colorClass} leading-snug`;
+                line.innerHTML = `<span class="text-slate-500">[${timeStr}]</span> ${message}`;
+                elSystemLog.prepend(line);
+
+                if (elSystemLog.children.length > 45) {
+                    elSystemLog.removeChild(elSystemLog.lastChild);
+                }
+            }
+
+            function setPumpState(turnOn, reason) {
+                if (turnOn) {
+                    if (simState.estopActive) {
+                        addLog('PUMP BLOCKED: Hardware E-Stop is active!', 'error');
+                        return false;
+                    }
+                    if (simState.sensorFault) {
+                        addLog('PUMP BLOCKED (TC-05): Soil sensor out-of-range fault!', 'error');
+                        return false;
+                    }
+                    if (simState.timeoutLock) {
+                        addLog('PUMP BLOCKED (TC-03): Locked due to max watering duration cutoff.', 'error');
+                        return false;
+                    }
+                    if (simState.cooldownSeconds > 0 && simState.mode === 'AUTO') {
+                        return false;
+                    }
+                    if (!simState.pumpOn) {
+                        simState.pumpOn = true;
+                        simState.pumpRunSeconds = 0;
+                        addLog(`PUMP ON — ${reason}`, 'success');
+                    }
+                    return true;
+                } else {
+                    if (simState.pumpOn) {
+                        simState.pumpOn = false;
+                        const nowStr = new Date().toTimeString().split(' ')[0];
+                        elLastWatered.textContent = `Last: ${nowStr}`;
+                        simState.cooldownSeconds = 8; // 8s simulated soak cooldown (TC-04)
+                        addLog(`PUMP OFF — ${reason} (Entering 8s soak cooldown)`, 'tech');
+                    }
+                    return true;
+                }
+            }
+
+            function resetNormalState() {
+                simState.estopActive = false;
+                simState.sensorFault = false;
+                simState.timeoutLock = false;
+                simState.simulateStuckSoil = false;
+                simState.cooldownSeconds = 0;
+                simState.pumpOn = false;
+                simState.pumpRunSeconds = 0;
+                simState.moisture = 48.0;
+                simState.mode = 'AUTO';
+                addLog('SYSTEM RESET: Restored normal AUTO operation (Moisture = 48.0%).', 'success');
+                updateDashboardUI();
+                drawChart();
+            }
+
+            function updateDashboardUI() {
+                // 1. Soil Moisture & Status Label
+                if (simState.sensorFault) {
+                    cardMoistureVal.textContent = 'ERR';
+                    elAdcVal.textContent = '4095 (OPEN)';
+                    elMoistureBar.style.width = '0%';
+                    elMoistureStatus.textContent = 'FAULT';
+                    elMoistureStatus.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700';
+                } else {
+                    cardMoistureVal.textContent = `${simState.moisture.toFixed(1)}%`;
+                    const simulatedAdc = Math.round(3200 - (simState.moisture / 100) * 2000);
+                    elAdcVal.textContent = simulatedAdc;
+                    elMoistureBar.style.width = `${Math.min(100, Math.max(0, simState.moisture))}%`;
+
+                    if (simState.moisture < simState.tmin) {
+                        elMoistureStatus.textContent = 'Dry';
+                        elMoistureStatus.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800';
+                    } else if (simState.moisture >= simState.tmax) {
+                        elMoistureStatus.textContent = 'Wet';
+                        elMoistureStatus.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-tech-100 text-tech-800';
+                    } else {
+                        elMoistureStatus.textContent = 'Optimal';
+                        elMoistureStatus.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700';
+                    }
+                }
+
+                // 2. Hysteresis Markers
+                labelTmin.textContent = `${simState.tmin}%`;
+                labelTmax.textContent = `${simState.tmax}%`;
+                markerTmin.style.left = `${simState.tmin}%`;
+                markerTmin.innerHTML = `T<sub>min</sub>: ${simState.tmin}%`;
+                lineTmin.style.left = `${simState.tmin}%`;
+
+                markerTmax.style.left = `${simState.tmax}%`;
+                markerTmax.innerHTML = `T<sub>max</sub>: ${simState.tmax}%`;
+                lineTmax.style.left = `${simState.tmax}%`;
+
+                // 3. Wi-Fi Status
+                if (simState.wifiConnected) {
+                    badgeWifi.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+                    badgeWifi.innerHTML = '<i class="fa-solid fa-wifi"></i><span>Wi-Fi: Connected</span>';
+                    cardWifiVal.textContent = 'ONLINE';
+                    cardWifiVal.className = 'text-xl font-extrabold text-eco-700';
+                    simWifiTitle.textContent = 'Toggle Wi-Fi Offline Mode';
+                } else {
+                    badgeWifi.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30';
+                    badgeWifi.innerHTML = '<i class="fa-solid fa-plane-slash"></i><span>OFFLINE-FIRST (No Wi-Fi)</span>';
+                    cardWifiVal.textContent = 'OFFLINE EDGE';
+                    cardWifiVal.className = 'text-lg font-extrabold text-amber-600';
+                    simWifiTitle.textContent = 'Reconnect Wi-Fi Network';
+                }
+
+                // 4. Operation Mode
+                if (simState.mode === 'AUTO') {
+                    badgeMode.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-tech-500/20 text-tech-300 border border-tech-500/30';
+                    badgeMode.innerHTML = '<i class="fa-solid fa-robot"></i><span>Mode: AUTO</span>';
+                    btnModeAuto.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-eco-700 shadow-sm transition-all';
+                    btnModeManual.className = 'py-2 px-3 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all';
+                } else {
+                    badgeMode.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-500/30';
+                    badgeMode.innerHTML = '<i class="fa-solid fa-hand-pointer"></i><span>Mode: MANUAL</span>';
+                    btnModeManual.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-purple-700 shadow-sm transition-all';
+                    btnModeAuto.className = 'py-2 px-3 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all';
+                }
+
+                // 5. Pump Status
+                if (simState.pumpOn) {
+                    badgePump.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-eco-500 text-white border border-eco-400 shadow-sm';
+                    badgePump.innerHTML = '<i class="fa-solid fa-droplet animate-bounce"></i><span>Pump: WATERING</span>';
+                    cardPumpVal.textContent = 'ACTIVE (ON)';
+                    cardPumpVal.className = 'text-xl font-extrabold text-eco-600';
+                    btnWaterNow.innerHTML = '<i class="fa-solid fa-stop"></i><span>Stop Pump</span>';
+                    btnWaterNow.className = 'py-3 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-all';
+                } else {
+                    badgePump.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-700 text-slate-300 border border-slate-600';
+                    badgePump.innerHTML = '<i class="fa-solid fa-power-off"></i><span>Pump: OFF</span>';
+                    cardPumpVal.textContent = 'IDLE (OFF)';
+                    cardPumpVal.className = 'text-xl font-extrabold text-slate-700';
+                    btnWaterNow.innerHTML = '<i class="fa-solid fa-faucet"></i><span>Water Now</span>';
+                    btnWaterNow.className = 'py-3 px-4 rounded-xl bg-tech-600 hover:bg-tech-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-tech-600/20 flex items-center justify-center gap-2 transition-all';
+                }
+
+                // 6. Safety Interlock & Timers
+                if (simState.estopActive) {
+                    alertBanner.classList.remove('hidden');
+                    alertText.textContent = 'EMERGENCY STOP (TC-07): Hardware E-Stop engaged. All actuator loads halted immediately.';
+                    cardSafetyVal.textContent = 'E-STOP LOCK';
+                    cardSafetyVal.className = 'text-sm sm:text-base font-extrabold text-rose-600';
+                    elSafetyTimer.textContent = 'Halted';
+                } else if (simState.sensorFault) {
+                    alertBanner.classList.remove('hidden');
+                    alertText.textContent = 'SENSOR FAULT (TC-05): ADC voltage out of valid range (detached/broken probe). Pump locked!';
+                    cardSafetyVal.textContent = 'SENSOR FAULT';
+                    cardSafetyVal.className = 'text-sm sm:text-base font-extrabold text-rose-600';
+                    elSafetyTimer.textContent = 'Locked';
+                } else if (simState.timeoutLock) {
+                    alertBanner.classList.remove('hidden');
+                    alertText.textContent = 'MAX DURATION TIMEOUT (TC-03): Exceeded 15s watering cap before reaching Tmax. Anti-overflow cutoff active!';
+                    cardSafetyVal.textContent = 'TIMEOUT CUTOFF';
+                    cardSafetyVal.className = 'text-sm sm:text-base font-extrabold text-rose-600';
+                    elSafetyTimer.textContent = '15s Cap Hit';
+                } else {
+                    alertBanner.classList.add('hidden');
+                    if (simState.pumpOn) {
+                        cardSafetyVal.textContent = 'TIMER GUARD';
+                        cardSafetyVal.className = 'text-sm sm:text-base font-extrabold text-tech-700';
+                        elSafetyTimer.textContent = `${simState.pumpRunSeconds}s / ${simState.maxPumpSeconds}s`;
+                    } else if (simState.cooldownSeconds > 0) {
+                        cardSafetyVal.textContent = 'SOAK COOLDOWN';
+                        cardSafetyVal.className = 'text-sm sm:text-base font-extrabold text-amber-600';
+                        elSafetyTimer.textContent = `Wait ${simState.cooldownSeconds}s`;
+                    } else {
+                        cardSafetyVal.textContent = 'ALL CLEAR';
+                        cardSafetyVal.className = 'text-sm sm:text-base font-extrabold text-emerald-700';
+                        elSafetyTimer.textContent = 'Max 15s';
+                    }
+                }
+            }
+
+            // 5. Responsive HTML5 Canvas Real-Time Line Chart
+            const canvas = document.getElementById('moisture-chart');
+            const ctx = canvas.getContext('2d');
+
+            function drawChart() {
+                const dpr = window.devicePixelRatio || 1;
+                const rect = canvas.parentElement.getBoundingClientRect();
+                canvas.width = (rect.width - 16) * dpr;
+                canvas.height = (rect.height - 16) * dpr;
+                ctx.scale(dpr, dpr);
+
+                const w = rect.width - 16;
+                const h = rect.height - 16;
+
+                ctx.clearRect(0, 0, w, h);
+
+                // Horizontal grid lines (0%, 25%, 50%, 75%, 100%)
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.lineWidth = 1;
+                ctx.font = '10px JetBrains Mono, monospace';
+                ctx.fillStyle = '#94a3b8';
+
+                [0, 25, 50, 75, 100].forEach(val => {
+                    const y = h - (val / 100) * h;
+                    ctx.beginPath();
+                    ctx.moveTo(28, y);
+                    ctx.lineTo(w, y);
+                    ctx.stroke();
+                    if (val > 0 && val < 100) {
+                        ctx.fillText(`${val}%`, 2, y + 3);
+                    }
+                });
+
+                const plotLeft = 30;
+                const plotWidth = w - plotLeft;
+
+                // Tmax dashed threshold line
+                const yMax = h - (simState.tmax / 100) * h;
+                ctx.save();
+                ctx.setLineDash([5, 4]);
+                ctx.strokeStyle = '#2563eb';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(plotLeft, yMax);
+                ctx.lineTo(w, yMax);
+                ctx.stroke();
+                ctx.restore();
+
+                // Tmin dashed threshold line
+                const yMin = h - (simState.tmin / 100) * h;
+                ctx.save();
+                ctx.setLineDash([5, 4]);
+                ctx.strokeStyle = '#d97706';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(plotLeft, yMin);
+                ctx.lineTo(w, yMin);
+                ctx.stroke();
+                ctx.restore();
+
+                // Plot Soil Moisture Curve
+                const data = simState.history;
+                if (data.length < 2) return;
+
+                const stepX = plotWidth / (data.length - 1);
+
+                const gradient = ctx.createLinearGradient(0, 0, 0, h);
+                gradient.addColorStop(0, 'rgba(5, 150, 105, 0.25)');
+                gradient.addColorStop(1, 'rgba(5, 150, 105, 0.0)');
+
+                ctx.beginPath();
+                data.forEach((val, idx) => {
+                    const x = plotLeft + idx * stepX;
+                    const y = h - (val / 100) * h;
+                    if (idx === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                });
+                ctx.lineTo(w, h);
+                ctx.lineTo(plotLeft, h);
+                ctx.closePath();
+                ctx.fillStyle = gradient;
+                ctx.fill();
+
+                ctx.beginPath();
+                data.forEach((val, idx) => {
+                    const x = plotLeft + idx * stepX;
+                    const y = h - (val / 100) * h;
+                    if (idx === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                });
+                ctx.strokeStyle = simState.sensorFault ? '#e11d48' : '#059669';
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+
+                // Live endpoint dot
+                const lastVal = data[data.length - 1];
+                const lastY = h - (lastVal / 100) * h;
+                ctx.beginPath();
+                ctx.arc(w - 3, lastY, 4, 0, Math.PI * 2);
+                ctx.fillStyle = simState.sensorFault ? '#e11d48' : '#059669';
+                ctx.fill();
+            }
+
+            window.addEventListener('resize', drawChart);
+
+            // 6. ESP32 Firmware Loop (1-second tick)
+            setInterval(() => {
+                if (simState.cooldownSeconds > 0 && !simState.pumpOn) {
+                    simState.cooldownSeconds--;
+                    if (simState.cooldownSeconds === 0) {
+                        addLog('Soak cooldown timer expired (TC-04). Re-enabling moisture evaluation.', 'info');
+                    }
+                }
+
+                if (!simState.sensorFault) {
+                    if (simState.pumpOn) {
+                        simState.pumpRunSeconds++;
+
+                        if (simState.pumpRunSeconds >= simState.maxPumpSeconds) {
+                            setPumpState(false, 'Max runtime limit 15s reached (TC-03)');
+                            simState.timeoutLock = true;
+                            simState.simulateStuckSoil = false;
+                            addLog('ALERT (TC-03): Pump ran 15s without reaching Tmax. Safety cutoff engaged!', 'error');
+                        } else if (!simState.simulateStuckSoil) {
+                            simState.moisture = Math.min(98, simState.moisture + 3.8);
+                        }
+                    } else {
+                        // Gradual natural evaporation
+                        simState.moisture = Math.max(10, simState.moisture - 0.35);
+                    }
+
+                    // Dual-Threshold Hysteresis Control (Executes even when Wi-Fi is Offline!)
+                    if (simState.mode === 'AUTO' && !simState.estopActive && !simState.timeoutLock) {
+                        if (!simState.pumpOn && simState.moisture < simState.tmin && simState.cooldownSeconds === 0) {
+                            const netTag = simState.wifiConnected ? 'Cloud Synced' : 'Offline-First Edge';
+                            setPumpState(true, `Moisture (${simState.moisture.toFixed(1)}%) < Tmin (${simState.tmin}%) [${netTag}]`);
+                        } else if (simState.pumpOn && simState.moisture >= simState.tmax) {
+                            setPumpState(false, `Target reached: Moisture (${simState.moisture.toFixed(1)}%) >= Tmax (${simState.tmax}%)`);
+                        }
+                    }
+                }
+
+                simState.history.push(simState.sensorFault ? 0 : simState.moisture);
+                if (simState.history.length > 28) {
+                    simState.history.shift();
+                }
+
+                updateDashboardUI();
+                drawChart();
+            }, 1000);
+
+            // 7. Interactive Control Event Listeners
+            sliderTmin.addEventListener('input', (e) => {
+                let val = parseInt(e.target.value, 10);
+                if (val >= simState.tmax - 10) {
+                    val = simState.tmax - 10;
+                    sliderTmin.value = val;
+                }
+                simState.tmin = val;
+                updateDashboardUI();
+                drawChart();
+            });
+
+            sliderTmax.addEventListener('input', (e) => {
+                let val = parseInt(e.target.value, 10);
+                if (val <= simState.tmin + 10) {
+                    val = simState.tmin + 10;
+                    sliderTmax.value = val;
+                }
+                simState.tmax = val;
+                updateDashboardUI();
+                drawChart();
+            });
+
+            btnModeAuto.addEventListener('click', () => {
+                simState.mode = 'AUTO';
+                addLog('Switched to AUTO Hysteresis Mode.', 'info');
+                updateDashboardUI();
+            });
+
+            btnModeManual.addEventListener('click', () => {
+                simState.mode = 'MANUAL';
+                addLog('Switched to MANUAL Override Mode.', 'warn');
+                updateDashboardUI();
+            });
+
+            btnWaterNow.addEventListener('click', () => {
+                if (simState.pumpOn) {
+                    setPumpState(false, 'Manual stop command received');
+                } else {
+                    simState.mode = 'MANUAL';
+                    simState.cooldownSeconds = 0;
+                    setPumpState(true, 'Manual Water Now triggered by user');
+                }
+                updateDashboardUI();
+            });
+
+            btnEstop.addEventListener('click', () => {
+                simState.estopActive = true;
+                simState.pumpOn = false;
+                simState.simulateStuckSoil = false;
+                addLog('EMERGENCY STOP (TC-07): Hardware E-Stop pressed! Load cut immediately.', 'error');
+                updateDashboardUI();
+            });
+
+            btnResetFaultBanner.addEventListener('click', resetNormalState);
+            btnResetAll.addEventListener('click', resetNormalState);
+
+            btnSimHeatwave.addEventListener('click', () => {
+                if (simState.sensorFault) {
+                    addLog('Reset sensor fault before running Hot Sun scenario.', 'warn');
+                    return;
+                }
+                simState.cooldownSeconds = 0;
+                simState.moisture = Math.max(18, simState.tmin - 6);
+                addLog(`SCENARIO TC-02: Hot sun rapid drying dropped moisture to ${simState.moisture.toFixed(1)}%.`, 'warn');
+                updateDashboardUI();
+                drawChart();
+            });
+
+            btnSimWifi.addEventListener('click', () => {
+                simState.wifiConnected = !simState.wifiConnected;
+                if (!simState.wifiConnected) {
+                    addLog('SCENARIO TC-06: Wi-Fi disconnected! Switching to autonomous Offline-First Edge mode.', 'warn');
+                } else {
+                    addLog('SCENARIO TC-06: Wi-Fi reconnected! Syncing cached telemetry to dashboard.', 'success');
+                }
+                updateDashboardUI();
+            });
+
+            btnSimSensorFault.addEventListener('click', () => {
+                simState.sensorFault = true;
+                if (simState.pumpOn) {
+                    simState.pumpOn = false;
+                }
+                addLog('SCENARIO TC-05: Sensor disconnected / open circuit (ADC=4095). Pump locked!', 'error');
+                updateDashboardUI();
+                drawChart();
+            });
+
+            btnSimTimeout.addEventListener('click', () => {
+                if (simState.estopActive || simState.sensorFault) {
+                    addLog('Click "Reset Normal State" before triggering Timeout test.', 'warn');
+                    return;
+                }
+                simState.timeoutLock = false;
+                simState.cooldownSeconds = 0;
+                simState.simulateStuckSoil = true;
+                simState.moisture = Math.min(simState.moisture, simState.tmin - 4);
+                setPumpState(true, 'SCENARIO TC-03: Pump running with dry probe (testing 15s max runtime cutoff)');
+                updateDashboardUI();
+            });
+
+            btnClearLog.addEventListener('click', () => {
+                elSystemLog.innerHTML = '';
+                addLog('Serial console cleared.', 'info');
+            });
+
+            // 8. Verification Test Cases Search Filter
+            const tcSearchInput = document.getElementById('tc-search-input');
+            const tcRows = document.querySelectorAll('#tc-table-body tr');
+
+            tcSearchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase().trim();
+                tcRows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    row.style.display = text.includes(query) ? '' : 'none';
+                });
+            });
+
+            // 9. Glossary Accordion Toggle
+            const glossaryToggles = document.querySelectorAll('.glossary-toggle');
+            glossaryToggles.forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    const content = toggle.nextElementSibling;
+                    const icon = toggle.querySelector('i');
+                    content.classList.toggle('hidden');
+                    icon.classList.toggle('rotate-180');
+                });
+            });
+
+            // Initial Boot Logs & Render
+            addLog('ESP32 Boot Complete (Fail-safe TC-08: Default Pump State = OFF).', 'success');
+            addLog(`Loaded NVS Config: Tmin=${simState.tmin}%, Tmax=${simState.tmax}%, MaxDuration=15s.`, 'info');
+            updateDashboardUI();
+            drawChart();
+        });
+    </script>
+</body>
+</html>
